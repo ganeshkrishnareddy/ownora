@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Ownora logo">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#136a4f"/>
+      <stop offset="1" stop-color="#0a3e2f"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="17" fill="url(#bg)"/>
+  <path d="M 30 18 A 14 14 0 1 0 30 46" fill="none" stroke="#f8f4ea" stroke-width="5" stroke-linecap="round"/>
+  <rect x="44" y="28" width="3" height="8" rx="1.5" fill="#9be8c4"/>
+  <rect x="49" y="24" width="3" height="16" rx="1.5" fill="#9be8c4"/>
+  <rect x="54" y="30" width="3" height="6" rx="1.5" fill="#9be8c4"/>
+</svg>

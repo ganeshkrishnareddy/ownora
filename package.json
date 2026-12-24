@@ -1,0 +1,27 @@
+{
+  "name": "ownora",
+  "productName": "Ownora",
+  "version": "0.1.0",
+  "author": "Ownora",
+  "license": "UNLICENSED",
+  "description": "Private, local-first interview coach. Runs on your own computer. Free, no account, no ads.",
+  "type": "module",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node test/run-tests.mjs",
+    "e2e": "node test/e2e.mjs",
+    "e2e:audio": "node test/e2e-sysaudio.mjs",
+    "e2e:share": "node test/e2e-content-protection.mjs",
+    "dist": "electron-builder",
+    "dist:win": "electron-builder --win",
+    "dist:mac": "electron-builder --mac",
+    "dist:linux": "electron-builder --linux",
+    "pack": "electron-builder --dir",
+    "check": "node --check main.js && node --check preload.cjs && node --check renderer/app.js && node --check src/core/llm.mjs && node --check src/core/ats.mjs && node --check src/core/prompt.mjs && node --check src/core/store.mjs && node --check src/core/stt.mjs && node --check src/core/services.mjs && node --check src/core/setup.mjs && node --check src/core/fillers.mjs && node --check src/core/resume-import.mjs && node --check src/core/vision.mjs && node --check src/core/mock-v2.mjs && npm test"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  }
+}

@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:">
+  <title>Ownora</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <svg class="logoMark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="ownoraLogoBg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#136a4f"/>
+            <stop offset="1" stop-color="#0a3e2f"/>
+          </linearGradient>
+        </defs>
+        <rect width="64" height="64" rx="17" fill="url(#ownoraLogoBg)"/>
+        <path d="M 30 18 A 14 14 0 1 0 30 46" fill="none" stroke="#f8f4ea" stroke-width="5" stroke-linecap="round"/>
+        <rect x="44" y="28" width="3" height="8" rx="1.5" fill="#9be8c4"/>
+        <rect x="49" y="24" width="3" height="16" rx="1.5" fill="#9be8c4"/>
+        <rect x="54" y="30" width="3" height="6" rx="1.5" fill="#9be8c4"/>
+      </svg>
+      <div class="brandText">
+        <b>Ownora</b>
+        <small>Your interview coach, on your computer.</small>
+      </div>
+      <button id="btnMiniHud" class="hdrPill" type="button" title="Toggle compact Mini-HUD mode (Ctrl+Shift+M)" aria-pressed="false">Mini</button>
+      <button id="btnShareShield" class="shieldPill" type="button" title="Toggle hiding this window from screen sharing and capture">Share-hide: ON</button>
+      <div class="winBtns">
+        <button id="btnHideTray" class="winBtn" type="button" title="Hide to tray (Ctrl+Shift+H)" aria-label="Hide to tray">&minus;</button>
+        <button id="btnQuitApp" class="winBtn close" type="button" title="Quit Ownora" aria-label="Quit Ownora">&times;</button>
+      </div>
+    </div>
+    <nav id="tabs">
+      <button data-tab="coach" class="active">Coach</button>
+      <button data-tab="resume">Resume</button>
+      <button data-tab="mock">Mock</button>
+      <button data-tab="history">History</button>
+      <button data-tab="settings">Settings</button>
+    </nav>
+  </header>
+
+  <div id="clickThroughBar" class="clickThroughBar hidden" role="status" aria-live="polite">
+    <span class="ctDot" aria-hidden="true"></span>
+    <span id="clickThroughText">Click-through ON — press Ctrl+Shift+X to interact</span>
+  </div>
+
+  <main>
+    <section id="tab-coach" class="tab active">
+      <div id="setupBanner" class="setupBanner hidden" role="status">
+        <span id="setupBannerText">No local model server detected. Use the Setup Wizard to install and pull a model in one click.</span>
+        <div class="row nowrap">
+          <button id="btnOpenSetup" class="ghost small" type="button">Setup</button>
+          <button id="btnDismissBanner" class="ghost small" type="button" aria-label="Dismiss">&times;</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <label for="transcript">Question or transcript</label>
+        <textarea id="transcript" rows="3" placeholder="Type the question you heard, paste a coding screenshot, or use the mic below."></textarea>
+        <div class="row wrap">
+          <button id="btnTalk" class="ghost">Start mic</button>
+          <button id="btnSysAudio" class="ghost">Listen to call audio</button>
+          <label class="check"><input type="checkbox" id="autoAnswer"> Answer after capture</label>
+        </div>
+        <div class="row">
+          <label for="sysSensitivity" class="nowrap">Call audio sensitivity</label>
+          <select id="sysSensitivity" class="compact">
+            <option value="low">Low - noisy room</option>
+            <option value="normal" selected>Normal</option>
+            <option value="high">High - soft voice</option>
+          </select>
+        </div>
+        <div class="row"><span id="talkStatus" class="hint">Call audio: start your meeting, play the question on your speakers, then press Listen to call audio. Use headphones to avoid echo. If speech is missed, set sensitivity to High.</span></div>
+      </div>
+
+      <div class="row wrap">
+        <button id="btnAnswer" class="primary">Answer</button>
+        <button id="btnContinue" class="ghost">Keep going</button>
+        <button id="btnCaptureCode" class="ghost" type="button" title="Select a screen region to analyze with your local vision model">Capture code</button>
+        <button id="btnUploadImg" class="ghost" type="button" title="Upload a coding screenshot image">Upload image</button>
+        <input id="imgInput" type="file" accept="image/*" hidden>
+        <button id="btnStop" class="ghost" disabled>Stop</button>
+        <button id="btnCopy" class="ghost">Copy</button>
+        <button id="btnSaveLive" class="ghost">Save</button>
+      </div>
+
+      <div id="visionPreview" class="card visionPreview hidden">
+        <div class="row between">
+          <div class="row visionMeta">
+            <img id="visionThumb" class="visionThumb" alt="Attached coding screenshot">
+            <div>
+              <span class="label">Coding screenshot attached</span>
+              <div id="visionInfo" class="hint">Ready to analyze with local vision model.</div>
+            </div>
+          </div>
+          <div class="row nowrap">
+            <button id="btnAskVision" class="ghost small" type="button">Analyze</button>
+            <button id="btnClearVision" class="ghost small" type="button" title="Remove screenshot" aria-label="Remove screenshot">&times;</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="capturedCard" class="card captured hidden">
+        <div class="row between">
+          <span class="label">Recent captured questions</span>
+          <span class="hint">Fix wrong text, or try the audio again.</span>
+        </div>
+        <div id="capturedList" class="capList"></div>
+      </div>
+
+      <div id="fillerCard" class="card fillerCard hidden">
+        <div class="row between">
+          <span class="label">Quick openers</span>
+          <span id="fillerMeta" class="hint">Click to copy</span>
+        </div>
+        <div id="fillerChips" class="chips"></div>
+      </div>
+
+      <div id="answerCard" class="card grow">
+        <div class="row between wrap answerHead">
+          <span class="label nowrap">Suggested answer</span>
+          <span id="answerMeta" class="hint answerMeta"></span>
+        </div>
+        <div id="answer" class="answer" aria-live="polite"><span class="placeholder">Your answer appears here, built from your resume. Press Answer or Ctrl+Shift+A.</span></div>
+      </div>
+    </section>
+
+    <section id="tab-resume" class="tab">
+      <div class="card">
+        <div class="row between wrap">
+          <label for="resumeInput">Your resume (plain text)</label>
+          <button id="btnImportResume" class="ghost small" type="button">Import PDF / DOCX / TXT</button>
+        </div>
+        <textarea id="resumeInput" rows="8" placeholder="Paste your resume text here, or import a PDF, DOCX, TXT, or MD file. It stays on this computer."></textarea>
+        <label for="jdInput">Target job description</label>
+        <textarea id="jdInput" rows="5" placeholder="Paste the job description here."></textarea>
+        <div class="row wrap">
+          <button id="btnAts" class="primary">Check ATS match</button>
+          <span id="atsStatus" class="hint"></span>
+        </div>
+      </div>
+      <div id="atsResult" class="card grow"></div>
+    </section>
+
+    <section id="tab-mock" class="tab">
+      <div class="card">
+        <div class="row between">
+          <span class="label">Mock interview</span>
+          <span id="mockScore" class="hint"></span>
+        </div>
+        <div class="row wrap">
+          <select id="mockRole">
+            <option value="behavioural">Behavioural (STAR)</option>
+            <option value="technical">Technical</option>
+            <option value="coding">Coding / problem solving</option>
+            <option value="case">Case study</option>
+            <option value="hr">HR / screening</option>
+          </select>
+          <button id="btnStartMock" class="primary">Start mock</button>
+          <button id="btnEndMock" class="ghost" disabled>End and save</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="row between">
+          <span class="label">Interviewer</span>
+          <div class="row nowrap">
+            <span id="mockTimer" class="timerPill" title="Time on current question">00:00</span>
+            <button id="btnReplay" class="ghost small" hidden>Replay voice</button>
+          </div>
+        </div>
+        <div id="mockQuestion" class="answer">Pick an interview type and press Start mock. The interviewer asks one question at a time, out loud.</div>
+      </div>
+      <div class="card">
+        <label for="mockAnswer">Your answer</label>
+        <textarea id="mockAnswer" rows="4" placeholder="Type your answer as you would speak it." disabled></textarea>
+        <div class="row wrap">
+          <button id="btnSendAnswer" class="ghost" disabled>Send answer</button>
+          <button id="btnFollowUp" class="ghost" type="button" disabled>Ask follow-up</button>
+          <span id="mockStatus" class="hint"></span>
+        </div>
+      </div>
+      <div id="mockRubric" class="card rubricCard hidden">
+        <span class="label">Rubric breakdown</span>
+        <div id="mockRubricBars" class="rubricGrid"></div>
+      </div>
+      <div id="mockFeedbackCard" class="card grow">
+        <span class="label">Feedback</span>
+        <div id="mockFeedback" class="answer"><span class="placeholder">Score, what worked, what to fix, and a stronger answer appear here.</span></div>
+        <div id="mockSummary" class="hint"></div>
+      </div>
+    </section>
+
+    <section id="tab-history" class="tab">
+      <div class="row between wrap">
+        <div>
+          <span class="label">Saved sessions</span>
+          <div class="hint">Stored on this computer only.</div>
+        </div>
+        <div class="row nowrap">
+          <button id="btnExportMd" class="ghost small" type="button">Export Markdown</button>
+          <button id="btnExportCsv" class="ghost small" type="button">Export CSV</button>
+        </div>
+      </div>
+      <span id="historyStatus" class="hint"></span>
+      <div id="historyList" class="list"></div>
+      <div id="historyDetail" class="card detail hidden"></div>
+    </section>
+
+    <section id="tab-settings" class="tab">
+      <div id="setupWizardCard" class="card">
+        <div class="row between">
+          <span class="label">Model setup wizard</span>
+          <button id="btnDetectHw" class="ghost small" type="button">Detect my hardware</button>
+        </div>
+        <div id="setupHwInfo" class="hwInfo hint">Click "Detect my hardware" to inspect RAM, CPU, GPU, Ollama status, and get a tailored local model pick.</div>
+        <div class="row wrap">
+          <button id="btnInstallOllama" class="ghost" type="button">Install Ollama</button>
+          <select id="setupModelSelect" class="compact">
+            <option value="gemma4:e2b">gemma4:e2b (lightweight)</option>
+            <option value="qwen3.5:4b" selected>qwen3.5:4b (balanced)</option>
+            <option value="qwen3.5:9b">qwen3.5:9b (best quality)</option>
+          </select>
+          <button id="btnPullModel" class="primary" type="button">Pull model</button>
+          <button id="btnAbortPull" class="ghost" type="button" disabled>Cancel</button>
+        </div>
+        <div id="setupProgress" class="progressWrap hidden" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div id="setupProgressBar" class="progressBar"></div>
+          <span id="setupProgressText" class="progressText">0%</span>
+        </div>
+        <span id="setupStatus" class="hint"></span>
+      </div>
+
+      <div class="card">
+        <label for="setProvider">Model server type</label>
+        <select id="setProvider">
+          <option value="ollama">Ollama (local)</option>
+          <option value="openai">OpenAI-compatible (llama.cpp, LM Studio, free API)</option>
+        </select>
+        <label for="setBaseUrl">Server URL</label>
+        <input id="setBaseUrl" type="url" placeholder="http://127.0.0.1:11434">
+        <label for="setModel">Model name</label>
+        <input id="setModel" list="modelList" placeholder="qwen3.5:4b">
+        <datalist id="modelList"></datalist>
+        <label for="setVisionModel">Vision model name (coding screenshots)</label>
+        <input id="setVisionModel" placeholder="qwen2.5vl:3b">
+        <button id="btnListModels" class="ghost">Find models on server</button>
+        <label for="setSttUrl">Local speech-to-text URL (optional)</label>
+        <input id="setSttUrl" type="url" placeholder="http://127.0.0.1:8000/v1">
+        <label for="setSttModel">Speech-to-text model name</label>
+        <input id="setSttModel" placeholder="whisper-1">
+        <label class="check"><input type="checkbox" id="setThinking"> Thinking mode (slower, for reasoning models)</label>
+        <label class="check"><input type="checkbox" id="setContentProtection"> Hide window from screen sharing and capture (Windows &amp; macOS)</label>
+        <span id="contentProtectionNote" class="hint"></span>
+        <label class="check"><input type="checkbox" id="setHideTaskbar"> Hide icon from taskbar / Dock (keep in system tray)</label>
+        <span id="hideTaskbarNote" class="hint"></span>
+        <label class="check"><input type="checkbox" id="setAlwaysOnTop"> Keep window always on top</label>
+        <div class="row">
+          <label for="setOpacity" class="nowrap">Window opacity</label>
+          <input id="setOpacity" type="range" min="0.4" max="1" step="0.05" value="1">
+          <span id="opacityValue" class="hint nowrap">100%</span>
+        </div>
+        <div class="grid2">
+          <div>
+            <label for="setMaxTokens">Max answer tokens</label>
+            <input id="setMaxTokens" type="number" min="60" max="1200" step="10">
+          </div>
+          <div>
+            <label for="setTemp">Creativity (0 to 1)</label>
+            <input id="setTemp" type="number" min="0" max="1" step="0.05">
+          </div>
+        </div>
+        <div class="card innerCard">
+          <span class="label">Custom global hotkeys</span>
+          <div class="grid2">
+            <div>
+              <label for="hkAnswer">Answer</label>
+              <input id="hkAnswer" type="text" placeholder="CommandOrControl+Shift+A">
+            </div>
+            <div>
+              <label for="hkToggle">Show / hide window</label>
+              <input id="hkToggle" type="text" placeholder="CommandOrControl+Shift+H">
+            </div>
+            <div>
+              <label for="hkClickThrough">Click-through</label>
+              <input id="hkClickThrough" type="text" placeholder="CommandOrControl+Shift+X">
+            </div>
+            <div>
+              <label for="hkMiniHud">Mini-HUD toggle</label>
+              <input id="hkMiniHud" type="text" placeholder="CommandOrControl+Shift+M">
+            </div>
+          </div>
+          <div>
+            <label for="hkCaptureCode">Capture code screenshot</label>
+            <input id="hkCaptureCode" type="text" placeholder="CommandOrControl+Alt+C">
+          </div>
+          <div class="snapCheat hint">
+            Snap corners:
+            <kbd>Ctrl/&#8984;+Alt+&larr;</kbd> left &middot;
+            <kbd>Ctrl/&#8984;+Alt+&rarr;</kbd> right &middot;
+            <kbd>Ctrl/&#8984;+Alt+&uarr;</kbd> top &middot;
+            <kbd>Ctrl/&#8984;+Alt+&darr;</kbd> bottom-right
+          </div>
+        </div>
+        <div class="row">
+          <button id="btnSaveSettings" class="primary">Save settings</button>
+          <span id="settingsStatus" class="hint"></span>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="label">Privacy and shortcut</span>
+        <p id="privacySummary" class="hint">Everything stays on this computer. No account, no sign in, no ads, no tracking. Screen-share protection hides this window from capture apps on Windows 10 (2004+)/11 and macOS. Use Ctrl+Shift+A to answer or Ctrl+Shift+H to show/hide from the tray.</p>
+        <p class="hint">Data folder: <span id="dataDir"></span></p>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+appId: com.ownora.app
+productName: Ownora
+copyright: Copyright (C) 2026 Ownora
+directories:
+  output: dist
+  buildResources: build
+files:
+  - main.js
+  - preload.cjs
+  - package.json
+  - renderer/**/*
+  - src/**/*
+  - "!**/*.map"
+  - "!**/node_modules/**"
+  - "!**/.git/**"
+asar: true
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  icon: build/icon.ico
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Ownora
+  installerIcon: build/icon.ico
+  uninstallerIcon: build/icon.ico
+mac:
+  target:
+    - target: dmg
+      arch:
+        - x64
+        - arm64
+    - target: zip
+      arch:
+        - x64
+        - arm64
+  icon: build/icon.png
+  category: public.app-category.productivity
+  hardenedRuntime: true
+  gatekeeperAssess: false
+linux:
+  target:
+    - target: AppImage
+      arch:
+        - x64
+    - target: deb
+      arch:
+        - x64
+  icon: build/icon.png
+  category: Office
+  maintainer: Ownora
+dmg:
+  contents:
+    - x: 130
+      y: 220
+    - x: 410
+      y: 220
+      type: link
+      path: /Applications

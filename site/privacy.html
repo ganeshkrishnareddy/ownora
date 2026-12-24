@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy — Ownora</title>
+  <meta name="description" content="Ownora privacy policy. Zero accounts, zero telemetry, zero cloud uploads. Your resume, screenshots, audio, and history stay on your own computer.">
+  <link rel="canonical" href="https://ownora.online/privacy.html">
+  <meta name="theme-color" content="#f7f3ea">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="siteHeader" id="siteHeader">
+    <div class="wrap headerRow">
+      <a class="brand" href="index.html" aria-label="Ownora home">
+        <svg class="brandMark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <defs><linearGradient id="bm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#136a4f"/><stop offset="1" stop-color="#0a3e2f"/></linearGradient></defs>
+          <rect width="64" height="64" rx="17" fill="url(#bm)"/>
+          <path d="M 30 18 A 14 14 0 1 0 30 46" fill="none" stroke="#f8f4ea" stroke-width="5" stroke-linecap="round"/>
+          <rect x="44" y="28" width="3" height="8" rx="1.5" fill="#9be8c4"/>
+          <rect x="49" y="24" width="3" height="16" rx="1.5" fill="#9be8c4"/>
+          <rect x="54" y="30" width="3" height="6" rx="1.5" fill="#9be8c4"/>
+        </svg>
+        <span class="brandWord">ownora</span>
+      </a>
+      <nav class="nav isOpenStatic" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="index.html#compare">Compare</a>
+        <a href="index.html#privacy-shield">Privacy Shield</a>
+        <a href="terms.html">Terms</a>
+        <a class="btn btnSmall navCta" href="index.html#install">Download</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="legalMain">
+    <div class="wrap legalWrap">
+      <p class="eyebrow">Effective December 24, 2026</p>
+      <h1>Privacy Policy</h1>
+      <p class="legalLede">Ownora is designed from the ground up to run locally on your own computer. We do not require an account, run ads, track usage, or operate a cloud backend that receives your personal data.</p>
+
+      <div class="legalSummary">
+        <div><b>0</b><span>Accounts required</span></div>
+        <div><b>0</b><span>Analytics or ad trackers</span></div>
+        <div><b>0</b><span>Cloud resume uploads</span></div>
+        <div><b>100%</b><span>Stored on your disk</span></div>
+      </div>
+
+      <article class="legalBody">
+        <h2>1. Data We Collect</h2>
+        <p><strong>None.</strong> The Ownora desktop application does not transmit your name, email address, resume, job descriptions, transcripts, audio recordings, screenshots, mock interview history, IP address, or usage telemetry to Ownora.</p>
+
+        <h2>2. Data Stored Locally on Your Computer</h2>
+        <p>To function across sessions, Ownora stores the following files strictly inside your operating system's application data folder (shown in <b>Settings → Data folder</b>):</p>
+        <ul>
+          <li><code>settings.json</code> — your model server URL, selected model names, hotkey bindings, opacity, sensitivity, and window preference flags.</li>
+          <li><code>profile.json</code> — your pasted or imported resume text and target job description.</li>
+          <li><code>sessions.json</code> — saved mock interview sessions, rubric scores, feedback, and saved live answers.</li>
+          <li><code>logs/ollama.log</code> &amp; <code>logs/stt.log</code> — local background process logs when Ownora starts local Ollama or speech-to-text servers.</li>
+        </ul>
+        <p>On Windows, this folder is typically <code>%APPDATA%\Ownora</code>. On macOS, <code>~/Library/Application Support/Ownora</code>. On Linux, <code>~/.config/Ownora</code>.</p>
+
+        <h2>3. Imported Resumes &amp; Screenshots</h2>
+        <p>When you import a <code>.pdf</code>, <code>.docx</code>, <code>.txt</code>, or <code>.md</code> resume, Ownora extracts text purely inside the local app process using built-in Node libraries. When you capture or upload a coding screenshot, the image is sent only to the model server URL you configure (by default, local Ollama at <code>http://127.0.0.1:11434</code>). Temporary images are not saved to any remote service by Ownora.</p>
+
+        <h2>4. Microphone &amp; Call Audio</h2>
+        <p>Microphone recordings and Windows loopback call audio are processed in memory and sent only to the speech-to-text server URL configured in <b>Settings</b> (by default, local <code>faster-whisper-server</code> at <code>http://127.0.0.1:8000/v1</code>). Ownora does not record video frames: when capturing Windows system audio, the video track is muted and discarded immediately.</p>
+
+        <h2>5. Optional Remote Servers &amp; Downloads</h2>
+        <p>Ownora makes outbound network requests only when <strong>you</strong> explicitly take an action that requires them:</p>
+        <ul>
+          <li>Downloading the app, Ollama, a local AI model, or a Whisper speech model for the first time.</li>
+          <li>Configuring a custom remote OpenAI-compatible API or speech-to-text URL in <b>Settings</b>. In that case, prompts, audio, or screenshots are governed by the privacy policy of the provider you chose.</li>
+        </ul>
+
+        <h2>6. Screen-Share Capture Protection</h2>
+        <p>On Windows 10 (2004+)/11 and macOS, Ownora enables OS-level capture protection (<code>WDA_EXCLUDEFROMCAPTURE</code> / <code>NSWindowSharingNone</code>) by default so your private window is excluded from OS screen sharing and screenshot APIs. This feature is local to your operating system and does not inspect other apps or transmit screen data. Electron does not expose capture exclusion on Linux, and OS protection cannot block external cameras or certain hardware capture devices.</p>
+
+        <h2>7. Your Website Visit (ownora.online)</h2>
+        <p>This static website does not require sign-in, does not set advertising cookies, and does not collect form submissions or payment details. Standard web-server access logs (such as IP address, timestamp, and requested URL) may be maintained automatically by our hosting provider (Hostinger) for security and reliability.</p>
+
+        <h2>8. Deleting Your Data</h2>
+        <p>You control 100% of your data. Delete individual history items inside Ownora's <b>History</b> tab, or delete the entire Ownora data folder shown in <b>Settings</b> to permanently erase all settings, resumes, history, and logs.</p>
+
+        <h2>9. GDPR / CCPA Summary</h2>
+        <p>Because Ownora collects, sells, shares, or retains zero personal information on external servers, we do not maintain customer profiles or behavioral advertising records.</p>
+
+        <h2>10. Changes to This Policy</h2>
+        <p>If we introduce optional cloud or account-based features in a future release, we will keep them strictly opt-in and update this policy with the effective date before release.</p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="siteFoot">
+    <div class="wrap footRow">
+      <a class="brand" href="index.html" aria-label="Ownora home">
+        <svg class="brandMark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <defs><linearGradient id="bm2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#136a4f"/><stop offset="1" stop-color="#0a3e2f"/></linearGradient></defs>
+          <rect width="64" height="64" rx="17" fill="url(#bm2)"/>
+          <path d="M 30 18 A 14 14 0 1 0 30 46" fill="none" stroke="#f8f4ea" stroke-width="5" stroke-linecap="round"/>
+          <rect x="44" y="28" width="3" height="8" rx="1.5" fill="#9be8c4"/>
+          <rect x="49" y="24" width="3" height="16" rx="1.5" fill="#9be8c4"/>
+          <rect x="54" y="30" width="3" height="6" rx="1.5" fill="#9be8c4"/>
+        </svg>
+        <span class="brandWord">ownora</span>
+      </a>
+      <nav class="footNav" aria-label="Footer">
+        <a href="index.html">Home</a>
+        <a href="index.html#all">Features</a>
+        <a href="index.html#install">Install</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="https://buymeacoffee.com/pganeshkrik" target="_blank" rel="noopener">Buy me a coffee</a>
+      </nav>
+      <p class="footNote">Ownora v0.1.0 · Runs on your machine. Free. No account. No cloud. <span>© 2026 Ownora</span></p>
+    </div>
+  </footer>
+  <script type="module" src="chatbot.js"></script>
+</body>
+</html>

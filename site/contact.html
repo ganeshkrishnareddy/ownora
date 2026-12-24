@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact &amp; Support — Ownora</title>
+  <meta name="description" content="Contact the Ownora creator, report bugs, ask setup questions, or support this free local-first AI interview helper.">
+  <link rel="canonical" href="https://ownora.online/contact.html">
+  <meta name="theme-color" content="#f7f3ea">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="siteHeader" id="siteHeader">
+    <div class="wrap headerRow">
+      <a class="brand" href="index.html" aria-label="Ownora home">
+        <svg class="brandMark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <defs><linearGradient id="bm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#136a4f"/><stop offset="1" stop-color="#0a3e2f"/></linearGradient></defs>
+          <rect width="64" height="64" rx="17" fill="url(#bm)"/>
+          <path d="M 30 18 A 14 14 0 1 0 30 46" fill="none" stroke="#f8f4ea" stroke-width="5" stroke-linecap="round"/>
+          <rect x="44" y="28" width="3" height="8" rx="1.5" fill="#9be8c4"/>
+          <rect x="49" y="24" width="3" height="16" rx="1.5" fill="#9be8c4"/>
+          <rect x="54" y="30" width="3" height="6" rx="1.5" fill="#9be8c4"/>
+        </svg>
+        <span class="brandWord">ownora</span>
+      </a>
+      <nav class="nav isOpenStatic" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="index.html#faq">FAQ</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="contact.html" aria-current="page">Contact</a>
+        <a class="coffeeNavIcon" href="https://buymeacoffee.com/pganeshkrik" target="_blank" rel="noopener" title="Support Ownora — Buy me a coffee" aria-label="Buy me a coffee">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h11v6a5 5 0 0 1-5 5H10a5 5 0 0 1-5-5V8z" fill="currentColor"/><path d="M16 9.5h1.5a2.5 2.5 0 0 1 0 5H16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8.5 3.5c0 1.2-1 1.6-1 2.7M12 3.5c0 1.2-1 1.6-1 2.7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </a>
+        <a class="btn btnSmall navCta" href="index.html#install">Get Ownora</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="legalMain">
+    <div class="wrap">
+      <div class="contactHero">
+        <p class="eyebrow">Contact &amp; Support</p>
+        <h1>Questions, bugs, or feedback? <em>Say hello.</em></h1>
+        <p class="legalLede">Ownora has no backend server and collects zero form data. Use the quick draft form below (opens your email app) or chat with the built-in Ownora helper in the bottom-right corner for instant answers.</p>
+      </div>
+
+      <div class="contactGrid">
+        <form class="contactCard" id="contactForm">
+          <h2>Send a message</h2>
+          <p class="smallNote">Drafts directly in your email client — nothing is stored on our servers.</p>
+          <label for="cTopic">Topic</label>
+          <select id="cTopic">
+            <option value="General question">General question</option>
+            <option value="Bug report">Bug report</option>
+            <option value="Setup / local model help">Setup / local model help</option>
+            <option value="Feature request">Feature request</option>
+            <option value="College / team partnership">College / team partnership</option>
+          </select>
+          <label for="cName">Your name</label>
+          <input id="cName" type="text" placeholder="Ganesh / Alex" required>
+          <label for="cOs">Operating system &amp; RAM (optional)</label>
+          <input id="cOs" type="text" placeholder="Windows 11, 16 GB RAM, qwen3.5:4b">
+          <label for="cMsg">Message</label>
+          <textarea id="cMsg" rows="5" placeholder="Tell us what happened or what you'd love Ownora to do next..." required></textarea>
+          <div class="contactActions">
+            <button type="submit" class="btn btnPrimary">Open email draft <span aria-hidden="true">→</span></button>
+            <span id="contactStatus" class="smallNote" aria-live="polite"></span>
+          </div>
+        </form>
+
+        <aside class="contactSide">
+          <div class="contactCard">
+            <p class="cardKicker">Direct support</p>
+            <h3>What helps us fix bugs fast</h3>
+            <ul class="contactList">
+              <li><b>OS &amp; version:</b> Windows 11, macOS, or Linux distro.</li>
+              <li><b>Hardware:</b> RAM amount and whether you have a GPU.</li>
+              <li><b>Model:</b> e.g., <code>gemma4:e2b</code>, <code>qwen3.5:4b</code>, or <code>qwen2.5vl:3b</code>.</li>
+              <li><b>Logs (local):</b> <code>logs/ollama.log</code> or <code>logs/stt.log</code> from your Ownora data folder.</li>
+            </ul>
+            <p class="smallNote">Email: <a href="mailto:hello@ownora.online">hello@ownora.online</a></p>
+          </div>
+
+          <div class="contactCard contactCoffee">
+            <p class="cardKicker">Support the creator</p>
+            <h3>Ownora stays free &amp; ad-free.</h3>
+            <p>If Ownora saved you a subscription or helped you land an interview, starring us on GitHub or buying a coffee keeps updates and new features coming.</p>
+            <div class="downloadButtons">
+              <a class="btn btnPrimary" href="https://github.com/ganeshkrishnareddy/ownora" target="_blank" rel="noopener">⭐ Star on GitHub</a>
+              <a class="btn btnCoffee" href="https://buymeacoffee.com/pganeshkrik" target="_blank" rel="noopener">☕ Buy me a coffee</a>
+            </div>
+          </div>
+
+          <div class="contactCard">
+            <p class="cardKicker">Quick downloads</p>
+            <div class="downloadButtons">
+              <a class="btn btnPrimary" href="assets/Ownora-Setup-0.1.0.exe" download>Windows installer (.exe)</a>
+              <a class="btn btnQuiet" href="assets/ownora-0.1.0-source.zip" download>Source zip (Win/macOS/Linux)</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="siteFoot">
+    <div class="wrap footRow">
+      <a class="brand" href="index.html" aria-label="Ownora home">
+        <svg class="brandMark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <defs><linearGradient id="bm2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#136a4f"/><stop offset="1" stop-color="#0a3e2f"/></linearGradient></defs>
+          <rect width="64" height="64" rx="17" fill="url(#bm2)"/>
+          <path d="M 30 18 A 14 14 0 1 0 30 46" fill="none" stroke="#f8f4ea" stroke-width="5" stroke-linecap="round"/>
+          <rect x="44" y="28" width="3" height="8" rx="1.5" fill="#9be8c4"/>
+          <rect x="49" y="24" width="3" height="16" rx="1.5" fill="#9be8c4"/>
+          <rect x="54" y="30" width="3" height="6" rx="1.5" fill="#9be8c4"/>
+        </svg>
+        <span class="brandWord">ownora</span>
+      </a>
+      <nav class="footNav" aria-label="Footer">
+        <a href="index.html">Home</a>
+        <a href="contact.html">Contact</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="cookies.html">Cookies</a>
+        <a href="security.html">Security</a>
+        <a href="disclaimer.html">Disclaimer</a>
+        <a href="https://buymeacoffee.com/pganeshkrik" target="_blank" rel="noopener">Buy me a coffee</a>
+      </nav>
+      <p class="footNote">Ownora v0.1.0 · Built in India for global candidates. Free, local, zero cloud. <span>© 2026 Ownora</span></p>
+    </div>
+  </footer>
+
+  <script>
+    const form = document.getElementById('contactForm');
+    if (form) {
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const topic = document.getElementById('cTopic').value;
+        const name = document.getElementById('cName').value.trim();
+        const os = document.getElementById('cOs').value.trim();
+        const msg = document.getElementById('cMsg').value.trim();
+        const subject = encodeURIComponent(`[Ownora] ${topic} — ${name}`);
+        const body = encodeURIComponent(`Name: ${name}\nOS/Setup: ${os || 'Not specified'}\nTopic: ${topic}\n\n${msg}`);
+        const status = document.getElementById('contactStatus');
+        status.textContent = 'Opening your email app…';
+        window.location.href = `mailto:hello@ownora.online?subject=${subject}&body=${body}`;
+      });
+    }
+  </script>
+  <script type="module" src="chatbot.js"></script>
+</body>
+</html>

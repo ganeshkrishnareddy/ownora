@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.freebuff/
+*.log
+.DS_Store
+Thumbs.db
+site/assets/Ownora-Setup-0.1.0.exe
+site/assets/ownora-0.1.0-source.zip

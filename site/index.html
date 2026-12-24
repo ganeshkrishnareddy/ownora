@@ -1,0 +1,1229 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ownora — Local-First AI Interview Helper for Windows, macOS &amp; Linux</title>
+  <meta name="description" content="Ownora is India's local-first AI interview helper for global job seekers. Runs 100% locally with instant filler openers, PDF/DOCX resume import, coding screenshot vision, Mini-HUD, mock interview v2, and Windows/macOS screen-share capture protection. Free, zero cloud, no account.">
+  <meta name="keywords" content="local AI interview helper, offline interview coach, free alternative to ParakeetAI, LazyJobSeeker alternative, Interview Hammer alternative, InterviewBee alternative, Beyz AI alternative, Interview Sidekick alternative, instant interview filler words, ATS resume checker, Ollama interview coach, India AI interview tool">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://ownora.online/">
+  <meta name="theme-color" content="#f7f3ea">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:site_name" content="Ownora">
+  <meta property="og:url" content="https://ownora.online/">
+  <meta property="og:title" content="Ownora — walk into the interview ready">
+  <meta property="og:description" content="A private interview coach on your own computer. One-click model setup, instant opening lines, PDF/DOCX import, coding screenshot vision, Mini-HUD and mock interview v2. Free. No account. No cloud.">
+  <meta property="og:image" content="https://ownora.online/assets/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Ownora, a private interview coach for your computer.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ownora — walk into the interview ready">
+  <meta name="twitter:description" content="A private interview coach on your own computer. One-click model setup, instant opening lines, PDF/DOCX import, coding screenshot vision, Mini-HUD and mock interview v2. Free. No account. No cloud.">
+  <meta name="twitter:image" content="https://ownora.online/assets/og-cover.png">
+  <meta name="twitter:image:alt" content="Ownora, a private interview coach for your computer.">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://ownora.online/#website",
+        "url": "https://ownora.online/",
+        "name": "Ownora",
+        "description": "Private interview coach for Windows, macOS and Linux.",
+        "inLanguage": "en"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://ownora.online/#app",
+        "name": "Ownora",
+        "applicationCategory": "BusinessApplication",
+        "applicationSubCategory": "Interview preparation",
+        "operatingSystem": "Windows, macOS, Linux",
+        "softwareVersion": "0.1.0",
+        "url": "https://ownora.online/",
+        "downloadUrl": "https://ownora.online/assets/ownora-0.1.0-source.zip",
+        "description": "A free, local-first interview coach with one-click model setup, instant opening lines, local PDF/DOCX resume import, coding screenshot vision helper, Mini-HUD and click-through mode, custom global hotkeys, mock interview v2 with rubric and export, ATS scoring, and Windows call audio capture. No account and no cloud.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock"
+        },
+        "featureList": [
+          "One-click model setup wizard (detects RAM/CPU/GPU, recommends gemma4:e2b, qwen3.5:4b, or qwen3.5:9b, guides Ollama install, and pulls with live progress)",
+          "Instant filler and opening lines (2-3 natural pause-fillers in under 200 ms while the local model generates the full answer)",
+          "Local PDF, DOCX, TXT, and MD resume import with zero uploads",
+          "Answers from your resume and job description with streaming and Keep going",
+          "Local coding screenshot helper (select a screen region or paste/upload an image for analysis with qwen2.5vl:3b or gemma4)",
+          "ATS resume match score with keywords, section checklist, and tips",
+          "Mock interview v2 with per-question timer, Structure/Clarity/Impact rubric breakdown, follow-up probing questions, and Markdown/CSV export",
+          "Behavioural, technical, coding, case and HR mock interviews with spoken questions and replay voice",
+          "Click-through mode and compact Mini-HUD floating bar via hotkey or tray",
+          "Custom global hotkeys and snap-to-corner shortcuts (Ctrl/Cmd+Alt+Arrows)",
+          "Call audio capture on Windows with sensitivity control, Fix, and Try again",
+          "Start mic for local speech-to-text input and Answer after capture option",
+          "Local history of sessions with Markdown and CSV export",
+          "Screen-share capture protection (Windows and macOS; not supported by Electron on Linux)",
+          "Frameless header, system tray icon, taskbar/Dock hiding, always-on-top toggle, and window opacity control",
+          "Auto-start of local model and speech servers",
+          "No account, no telemetry, no ads"
+        ],
+        "isAccessibleForFree": true
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://ownora.online/#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://ownora.online/" },
+          { "@type": "ListItem", "position": 2, "name": "Privacy Policy", "item": "https://ownora.online/privacy.html" },
+          { "@type": "ListItem", "position": 3, "name": "Security", "item": "https://ownora.online/security.html" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://ownora.online/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is Ownora free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. There is no account, no subscription and no ad. The download includes the app source. Models and speech tools are free and run on your computer."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need internet to use Ownora?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You need internet for the first download of the app, the model and the speech model. After that, answers, PDF/DOCX resume import, coding screenshot analysis, mock interviews, and the ATS check run offline on your computer."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Ownora work on macOS and Linux?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes for local AI answers, instant opening lines, PDF/DOCX/TXT/MD resume import, coding screenshot helper, the microphone, mock interview v2, the ATS check, history export, Mini-HUD, click-through, custom hotkeys, frameless header, system tray icon, opacity, and always-on-top. Screen-share capture protection works on Windows 10 (2004+)/11 and macOS (Electron does not expose it on Linux). Call audio loopback capture uses Windows system audio and is available on Windows only."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where does my data go?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Your resume (including imported PDF, DOCX, TXT, or MD files), job description, screenshots sent to your local vision model, answers, and exported history stay on your computer. The app sends no telemetry and makes no cloud call unless you set a remote model URL yourself."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Ownora hide itself during screen sharing?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, on Windows 10 (2004+)/11 and macOS. Ownora enables OS-level capture protection (WDA_EXCLUDEFROMCAPTURE on Windows, NSWindowSharingNone on macOS) by default so the window is excluded from screen sharing in Google Meet, Zoom, Microsoft Teams, Slack, and screen recordings. You can toggle it anytime from the header pill or Settings. It is not supported by Electron on Linux, and it cannot hide from a physical camera or some hardware capture devices."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need a GPU, and which model should I pick?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No GPU is required. Ownora includes a one-click model setup wizard that detects your RAM, CPU, and GPU and recommends gemma4:e2b (under 10 GB RAM, CPU-only), qwen3.5:4b (10-19 GB RAM or modest GPU), or qwen3.5:9b (20+ GB RAM or 8 GB+ NVIDIA GPU). It guides Ollama installation and pulls the model with live progress. For coding screenshots, pick a local vision model such as qwen2.5vl:3b or gemma4."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I shrink Ownora, click through it, or customize shortcuts?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Compact Mini-HUD mode shrinks Ownora into a slim floating answer bar (Ctrl/Cmd+Shift+M), and click-through mode lets mouse clicks pass straight through the window to your meeting or editor (Ctrl/Cmd+Shift+X). You can customize global hotkeys in Settings and snap Ownora around the screen with Ctrl/Cmd+Alt+Arrows."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="siteHeader" id="siteHeader">
+    <div class="wrap headerRow">
+      <a class="brand" href="#top" aria-label="Ownora home">
+        <svg class="brandMark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <defs><linearGradient id="bm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#136a4f"/><stop offset="1" stop-color="#0a3e2f"/></linearGradient></defs>
+          <rect width="64" height="64" rx="17" fill="url(#bm)"/>
+          <path d="M 30 18 A 14 14 0 1 0 30 46" fill="none" stroke="#f8f4ea" stroke-width="5" stroke-linecap="round"/>
+          <rect x="44" y="28" width="3" height="8" rx="1.5" fill="#9be8c4"/>
+          <rect x="49" y="24" width="3" height="16" rx="1.5" fill="#9be8c4"/>
+          <rect x="54" y="30" width="3" height="6" rx="1.5" fill="#9be8c4"/>
+        </svg>
+        <span class="brandWord">ownora</span>
+      </a>
+
+      <button class="menuBtn" id="menuBtn" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Open menu">
+        <span></span><span></span>
+      </button>
+
+      <nav class="nav" id="siteNav" aria-label="Main">
+        <a href="#why">Features</a>
+        <a href="#privacy-shield">Privacy Shield</a>
+        <a href="#compare">Compare</a>
+        <a href="#try">Try it</a>
+        <a href="#install">Install</a>
+        <a href="#faq">FAQ</a>
+        <a class="coffeeNavIcon" href="https://buymeacoffee.com/pganeshkrik" target="_blank" rel="noopener" title="Support Ownora — Buy me a coffee" aria-label="Buy me a coffee">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h11v6a5 5 0 0 1-5 5H10a5 5 0 0 1-5-5V8z" fill="currentColor"/><path d="M16 9.5h1.5a2.5 2.5 0 0 1 0 5H16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8.5 3.5c0 1.2-1 1.6-1 2.7M12 3.5c0 1.2-1 1.6-1 2.7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </a>
+        <a class="btn btnSmall navCta" href="#install">Get Ownora</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="heroGlow" aria-hidden="true"></div>
+      <div class="wrap heroGrid">
+        <div class="heroCopy">
+          <p class="eyebrow heroEnter heroDelay1"><span class="liveDot" aria-hidden="true"></span> Built in India for global candidates · Local-first AI Helper</p>
+          <h1 class="heroEnter heroDelay2">Your own AI Helper.<br><em>Zero cloud.</em><br><em>Zero fees.</em></h1>
+          <p class="heroLede heroEnter heroDelay3">Most interview AI tools lock you into $25–$80/mo subscriptions and upload your resume to the cloud. Ownora runs 100% on your machine — with OS-level capture protection on Windows &amp; macOS, instant &lt;200 ms opening lines, PDF/DOCX import, coding vision, Mini-HUD, and mock interview v2.</p>
+          <div class="heroActions heroEnter heroDelay3">
+            <a class="btn btnPrimary" href="#install">Download Ownora <span aria-hidden="true">↓</span></a>
+            <a class="btn btnQuiet" href="#try">Try the live demos <span aria-hidden="true">→</span></a>
+          </div>
+          <ul class="proof" aria-label="No account, no cloud, no ads">
+            <li>No account</li>
+            <li>No cloud</li>
+            <li>No ads</li>
+            <li>Free v0.1</li>
+          </ul>
+          <p class="heroNote">Your resume, answers and history stay in a local folder on your disk.</p>
+        </div>
+
+        <figure class="heroVisual heroEnter heroDelay4">
+          <div class="heroLandscape">
+            <div class="heroSideCards" aria-hidden="true">
+              <div class="hMiniCard hFloat1">
+                <div class="hMiniTop"><span class="heroFloatDot"></span><b>18 ms</b><span>Quick openers</span></div>
+                <p id="heroLiveOpener">“That’s a great question — let me walk through a real example.”</p>
+              </div>
+              <div class="hMiniCard hFloat2">
+                <div class="hMiniTop"><span class="hShieldDot"></span><b>Share-hide: ON</b><span>Win &amp; macOS</span></div>
+                <small>Zoom · Meet · Teams · Slack · WhatsApp</small>
+              </div>
+              <div class="hMiniCard hFloat3">
+                <div class="hMiniTop"><b class="hBigZero">$0</b><span>Forever · Local</span></div>
+                <small>No account · No cloud · PDF/DOCX import</small>
+              </div>
+            </div>
+
+            <div class="heroAppCol">
+              <div class="window windowHero">
+                <div class="windowBar">
+                  <span></span><span></span><span></span>
+                  <em>Ownora · v0.1 · Local</em>
+                </div>
+                <div class="windowCrop">
+                  <img src="assets/screenshots/coach.png?v=2" width="1000" height="1480" alt="The Ownora Coach tab showing the green logo, Share-hide ON, Mini-HUD toggle, instant filler openers, and a resume-backed answer." fetchpriority="high">
+                </div>
+              </div>
+              <figcaption class="figureNote">
+                <span class="realTag">Real app screenshot · Sample data</span>
+                <a href="assets/screenshots/coach.png?v=2" target="_blank" rel="noopener">Open full size <span aria-hidden="true">↗</span></a>
+              </figcaption>
+            </div>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="tickerTrack">
+        <div class="tickerGroup">
+          <span>One-click model setup</span><i>◆</i><span>Instant opening lines</span><i>◆</i><span>Local PDF &amp; DOCX import</span><i>◆</i><span>Coding screenshot vision</span><i>◆</i><span>Mini-HUD &amp; click-through</span><i>◆</i><span>Mock rubric &amp; export</span><i>◆</i><span>Windows · macOS · Linux</span><i>◆</i>
+        </div>
+        <div class="tickerGroup">
+          <span>One-click model setup</span><i>◆</i><span>Instant opening lines</span><i>◆</i><span>Local PDF &amp; DOCX import</span><i>◆</i><span>Coding screenshot vision</span><i>◆</i><span>Mini-HUD &amp; click-through</span><i>◆</i><span>Mock rubric &amp; export</span><i>◆</i><span>Windows · macOS · Linux</span><i>◆</i>
+        </div>
+      </div>
+    </div>
+
+    <section class="section sectionWhy" id="why">
+      <div class="wrap">
+        <div class="sectionHead">
+          <p class="eyebrow">Why Ownora</p>
+          <h2>One quiet app, instead of ten open tabs.</h2>
+          <p class="sectionLede">Most interview tools send your resume to a server and sell you a subscription. Ownora keeps the work on your machine, and keeps the help close to the question.</p>
+        </div>
+
+        <div class="bento">
+          <article class="card cardWide cardAnswer">
+            <div class="cardText">
+              <p class="cardKicker">Coach + instant fillers</p>
+              <h3>Answers that start before the silence feels long.</h3>
+              <p>The moment you ask, 2–3 natural pause-fillers appear in under 200 ms (click to copy). Behind them, your local model streams a spoken-style answer grounded in your resume and job post.</p>
+              <span class="cardFoot">Click-to-copy openers · <kbd>Ctrl/⌘</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd> from any window</span>
+            </div>
+            <div class="miniDoc" aria-hidden="true">
+              <div class="miniDocTop"><span></span><span></span><span></span></div>
+              <div class="miniFillers">
+                <span>&lt;200 ms</span>
+                <em>“Good question — let me walk through that.”</em>
+              </div>
+              <div class="miniLine w90"></div>
+              <div class="miniLine w70 mark"></div>
+              <div class="miniBubble">“I rebuilt the billing API at TCS and cut errors by 30%…”</div>
+            </div>
+          </article>
+
+          <article class="card cardAts">
+            <p class="cardKicker">Resume import + ATS</p>
+            <h3>Import locally. Score instantly.</h3>
+            <p>Import PDF, DOCX, TXT, or MD resumes directly on disk — zero uploads. Get a 0 to 100 keyword match, missing terms, and section tips with no model needed.</p>
+            <div class="atsDial" aria-hidden="true"><b>66</b><small>/ 100</small></div>
+          </article>
+
+          <article class="card cardMock">
+            <p class="cardKicker">Mock interview v2</p>
+            <h3>Practise with a timer and rubric.</h3>
+            <p>Spoken questions across five formats, a live per-question timer, Structure/Clarity/Impact bars out of 10, and one-click follow-up probing questions.</p>
+            <div class="chips" aria-hidden="true">
+              <span>Timer</span><span>Rubric</span><span>Follow-ups</span><span>5 types</span>
+            </div>
+          </article>
+
+          <article class="card cardCall">
+            <p class="cardKicker">Call audio · Windows</p>
+            <h3>Hear the room.</h3>
+            <p>Ownora listens to the sound your computer plays, catches the question after a pause, and can start the answer while they talk. Windows only; macOS and Linux use mic or text.</p>
+            <div class="miniWave" aria-hidden="true">
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            </div>
+          </article>
+
+          <article class="card cardShortcut">
+            <p class="cardKicker">Custom hotkeys &amp; snap</p>
+            <h3>One press, any corner.</h3>
+            <p>Remap global hotkeys for answer, hide, click-through, Mini-HUD, and capture. Snap Ownora to corners with <kbd>Ctrl/⌘</kbd>+<kbd>Alt</kbd>+<kbd>Arrows</kbd>.</p>
+            <div class="keyCap" aria-hidden="true"><span>Ctrl/⌘</span><span>Alt</span><span>←↑→↓</span></div>
+          </article>
+
+          <article class="card cardSetup">
+            <p class="cardKicker">One-click setup wizard</p>
+            <h3>Picks the right model for your hardware.</h3>
+            <p>Detects RAM, CPU, and GPU, recommends the best fit, guides Ollama install, and pulls the model with live progress.</p>
+            <div class="setupTiers" aria-hidden="true">
+              <span>gemma4:e2b</span>
+              <span class="isRec">qwen3.5:4b</span>
+              <span>qwen3.5:9b</span>
+            </div>
+            <div class="miniBar" aria-hidden="true"><i></i></div>
+          </article>
+
+          <article class="card cardVision">
+            <p class="cardKicker">Coding screenshot helper</p>
+            <h3>Snap the problem. Get the approach.</h3>
+            <p>Select a screen region (<kbd>Ctrl/⌘</kbd>+<kbd>Alt</kbd>+<kbd>C</kbd>) or paste/upload an image. Analyze locally with <code>qwen2.5vl:3b</code> or <code>gemma4</code>.</p>
+            <div class="visionFrame" aria-hidden="true">
+              <div class="visionBox"><span>O(n log n)</span></div>
+              <div class="visionBadge">local vision</div>
+            </div>
+          </article>
+
+          <article class="card cardHud">
+            <p class="cardKicker">Mini-HUD &amp; click-through</p>
+            <h3>Shrinks out of your way.</h3>
+            <p>Collapse to a slim floating bar (<kbd>Ctrl/⌘</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd>) or let mouse clicks pass straight through (<kbd>Ctrl/⌘</kbd>+<kbd>Shift</kbd>+<kbd>X</kbd>).</p>
+            <div class="hudMock" aria-hidden="true">
+              <span class="hudDot"></span>
+              <span class="hudText">Mini-HUD · 148 px</span>
+              <span class="hudPill">Click-through</span>
+            </div>
+          </article>
+
+          <article class="card cardKeep">
+            <p class="cardKicker">Keep going</p>
+            <h3>Never stall mid-answer.</h3>
+            <p>It adds only the next words, from the exact point. No restart, no repeated sentences. Stay in the conversation when a thought runs longer.</p>
+            <div class="keepArt" aria-hidden="true">
+              <span class="keepLine"></span>
+              <span class="keepLine short"></span>
+              <span class="keepArrow">→</span>
+            </div>
+          </article>
+
+          <article class="card cardHistory">
+            <p class="cardKicker">History &amp; export</p>
+            <h3>Keep the record. Export anywhere.</h3>
+            <div class="miniHistory" aria-hidden="true">
+              <div><span class="score">7.5</span><span>Behavioural mock · Rubric saved</span></div>
+              <div><span class="score">MD</span><span>Markdown &amp; RFC-4180 CSV export</span></div>
+            </div>
+            <p class="small">Saved locally on disk. Export one session or your whole history to Markdown or CSV.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section sectionTour" id="tour">
+      <div class="wrap">
+        <div class="sectionHead">
+          <p class="eyebrow">The tour</p>
+          <h2>Seven small steps to a calmer interview.</h2>
+          <p class="sectionLede">Follow the same path you will use on the day. Scroll, and the app window moves with you.</p>
+        </div>
+
+        <div class="tour">
+          <div class="tourSticky">
+            <div class="window windowTour">
+              <div class="windowBar"><span></span><span></span><span></span><em id="tourWindowName">Ownora · Resume</em></div>
+              <div class="windowCrop windowCropTall">
+                <img id="tourImage" src="assets/screenshots/resume.png" width="1000" height="1720" alt="Ownora Resume tab with a real ATS score of 66 out of 100.">
+              </div>
+            </div>
+            <div class="tourMeta">
+              <span class="tourCount" id="tourCount">01 / 07</span>
+              <p id="tourCaption">Real screenshot: your resume and the job post, checked on your computer.</p>
+            </div>
+            <div class="tourDots" id="tourDots" aria-label="Tour steps">
+              <button type="button" class="isOn" aria-label="Go to step 1: Resume" aria-current="true">01</button>
+              <button type="button" aria-label="Go to step 2: Answer">02</button>
+              <button type="button" aria-label="Go to step 3: Keep going">03</button>
+              <button type="button" aria-label="Go to step 4: Mock interview">04</button>
+              <button type="button" aria-label="Go to step 5: Feedback">05</button>
+              <button type="button" aria-label="Go to step 6: Call audio">06</button>
+              <button type="button" aria-label="Go to step 7: History">07</button>
+            </div>
+          </div>
+
+          <div class="tourChapters" id="tourChapters">
+            <article class="chapter" data-chapter="0" data-title="Resume" data-window="Ownora · Resume" data-image="assets/screenshots/resume.png" data-alt="Ownora Resume tab with a real ATS score of 66 out of 100." data-caption="Real screenshot: your resume and the job post, checked on your computer.">
+              <div class="chapterHead"><span class="chapterNum">01</span><span class="chapterTag">Resume</span></div>
+              <h3>Start with your resume.</h3>
+              <p>Import a PDF, DOCX, TXT, or MD file right on your computer — or paste your resume and job description directly. Ownora parses files locally with zero uploads, warns if a PDF looks scanned or encrypted, and runs an offline ATS check with no model needed.</p>
+              <ul class="checkList">
+                <li>Local PDF, DOCX, TXT, and MD import — nothing uploaded.</li>
+                <li>A 0 to 100 match score, with matched and missing keywords.</li>
+                <li>Tips for sections, numbers, length and contact details.</li>
+              </ul>
+              <figure class="chapterFigure">
+                <img src="assets/screenshots/resume.png" width="1000" height="1720" loading="lazy" alt="Ownora Resume tab with a real ATS score of 66 out of 100.">
+                <figcaption>Real screenshot: your resume and the job post, checked on your computer.</figcaption>
+              </figure>
+            </article>
+
+            <article class="chapter" data-chapter="1" data-title="Answer" data-window="Ownora · Coach" data-image="assets/screenshots/coach.png" data-alt="Ownora Coach tab with a question and a full answer built from a resume." data-caption="Real screenshot: the answer is built from the resume and job post on this PC.">
+              <div class="chapterHead"><span class="chapterNum">02</span><span class="chapterTag">Answer</span></div>
+              <h3>Ask. Open fast. Read the answer.</h3>
+              <p>Type the question, speak it with the mic, or snap a coding problem screenshot with <kbd>Ctrl/⌘</kbd>+<kbd>Alt</kbd>+<kbd>C</kbd>. Right away, 2–3 natural pause-fillers appear in under 200 ms so you never freeze. Behind them, your local model streams a spoken-style answer built from your resume — or analyzes the screenshot with a local vision model like <code>qwen2.5vl:3b</code> or <code>gemma4</code>.</p>
+              <ul class="checkList">
+                <li>2–3 instant opening lines in &lt;200 ms; click any chip to copy.</li>
+                <li>Coding screenshot helper: region capture, paste, or image upload.</li>
+                <li>Custom global hotkeys plus <kbd>Ctrl/⌘</kbd>+<kbd>Alt</kbd>+<kbd>Arrows</kbd> snap corners.</li>
+              </ul>
+              <figure class="chapterFigure">
+                <img src="assets/screenshots/coach.png" width="1000" height="1720" loading="lazy" alt="Ownora Coach tab with a question and a full answer built from a resume.">
+                <figcaption>Real screenshot: the answer is built from the resume and job post on this PC.</figcaption>
+              </figure>
+            </article>
+
+            <article class="chapter" data-chapter="2" data-title="Keep going" data-window="Ownora · Coach" data-image="assets/screenshots/coach.png" data-alt="Ownora Coach tab with a complete answer and the Keep going button." data-caption="Real screenshot: Keep going adds to this card and keeps the words already there.">
+              <div class="chapterHead"><span class="chapterNum">03</span><span class="chapterTag">Keep going</span></div>
+              <h3>Let it finish — or shrink to Mini-HUD.</h3>
+              <p>If an answer stops before the result or lesson, press Keep going to append only the next words without repeating. Need more screen space? Collapse Ownora into a slim floating Mini-HUD (<kbd>Ctrl/⌘</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd>) or turn on click-through (<kbd>Ctrl/⌘</kbd>+<kbd>Shift</kbd>+<kbd>X</kbd>) so clicks go straight to your editor or call.</p>
+              <ul class="checkList">
+                <li>Continues from the last word with no duplicated sentences.</li>
+                <li>Compact Mini-HUD keeps only the slim header and answer readout.</li>
+                <li>Click-through lets you interact with windows underneath.</li>
+              </ul>
+              <figure class="chapterFigure">
+                <img src="assets/screenshots/coach.png" width="1000" height="1720" loading="lazy" alt="Ownora Coach tab with a complete answer and the Keep going button.">
+                <figcaption>Real screenshot: Keep going adds to this card and keeps the words already there.</figcaption>
+              </figure>
+            </article>
+
+            <article class="chapter" data-chapter="3" data-title="Mock interview" data-window="Ownora · Mock" data-image="assets/screenshots/mock-question.png" data-alt="Ownora Mock tab with a behavioural question and an empty answer box." data-caption="Real screenshot: a behavioural mock question, read out loud by the computer voice.">
+              <div class="chapterHead"><span class="chapterNum">04</span><span class="chapterTag">Mock interview</span></div>
+              <h3>Practise out loud, on the clock.</h3>
+              <p>Pick behavioural, technical, coding, case or HR. The mock interviewer asks one question at a time and reads it aloud while a live per-question timer tracks your pacing. Replay the voice whenever you need it, then send your answer when ready.</p>
+              <ul class="checkList">
+                <li>Five interview types with live <code>mm:ss</code> per-question timer.</li>
+                <li>The computer voice reads every question out loud.</li>
+                <li>One question at a time, like a real interview.</li>
+              </ul>
+              <figure class="chapterFigure">
+                <img src="assets/screenshots/mock-question.png" width="1000" height="1720" loading="lazy" alt="Ownora Mock tab with a behavioural question and an empty answer box.">
+                <figcaption>Real screenshot: a behavioural mock question, read out loud by the computer voice.</figcaption>
+              </figure>
+            </article>
+
+            <article class="chapter" data-chapter="4" data-title="Feedback" data-window="Ownora · Mock" data-image="assets/screenshots/mock-feedback.png" data-alt="Ownora mock feedback with a score of 6 out of 10, what was good, what to fix and a stronger model answer." data-caption="Real screenshot: score, good, fix and a stronger answer, on your own machine.">
+              <div class="chapterHead"><span class="chapterNum">05</span><span class="chapterTag">Feedback</span></div>
+              <h3>Learn from the rubric and follow-ups.</h3>
+              <p>Each answer gets a visual rubric breakdown out of 10 — Overall, Structure, Clarity, and Impact — plus what worked, what to fix, and a stronger sample answer. Press Ask follow-up to get a probing follow-up question read aloud, just like a real panel.</p>
+              <ul class="checkList">
+                <li>Visual rubric bars: Overall, Structure, Clarity, and Impact.</li>
+                <li>One-click follow-up probing questions read aloud.</li>
+                <li>What worked, what to fix, and a stronger sample answer.</li>
+              </ul>
+              <figure class="chapterFigure">
+                <img src="assets/screenshots/mock-feedback.png" width="1000" height="1720" loading="lazy" alt="Ownora mock feedback with a score of 6 out of 10, what was good, what to fix and a stronger model answer.">
+                <figcaption>Real screenshot: score, good, fix and a stronger answer, on your own machine.</figcaption>
+              </figure>
+            </article>
+
+            <article class="chapter" data-chapter="5" data-title="Call audio" data-window="Ownora · Coach" data-image="assets/screenshots/call-audio.png" data-alt="Ownora Coach tab listening to call audio, with sensitivity controls visible." data-caption="Real screenshot: listening to the sound your computer plays, on Windows.">
+              <div class="chapterHead"><span class="chapterNum">06</span><span class="chapterTag">Call audio</span></div>
+              <h3>Hear the question in the call.</h3>
+              <p>On Windows, join your meeting and press Listen to call audio. Ownora captures the sound your computer plays, waits for the interviewer to pause, and writes the question into the transcript. With Answer after capture on, the answer starts while they are still talking. If a word is wrong, open the last five questions, press Fix, and the transcript updates.</p>
+              <ul class="checkList">
+                <li>Hears Meet, Zoom, Teams or any app sound.</li>
+                <li>Silence detection cuts one question at a time.</li>
+                <li>Fix or re-read the last five captured questions.</li>
+                <li>No screen is recorded: the picture is muted and dropped.</li>
+              </ul>
+              <figure class="chapterFigure">
+                <img src="assets/screenshots/call-audio.png" width="1000" height="1720" loading="lazy" alt="Ownora Coach tab listening to call audio, with sensitivity controls visible.">
+                <figcaption>Real screenshot: listening to the sound your computer plays, on Windows.</figcaption>
+              </figure>
+            </article>
+
+            <article class="chapter" data-chapter="6" data-title="History" data-window="Ownora · History" data-image="assets/screenshots/history.png" data-alt="Ownora History tab with a saved behavioural mock session and a saved live answer." data-caption="Real screenshot: saved sessions, stored on this computer only.">
+              <div class="chapterHead"><span class="chapterNum">07</span><span class="chapterTag">History</span></div>
+              <h3>Keep what worked. Export it too.</h3>
+              <p>Every mock session (with rubric scores) and every live answer you save goes into History, stored locally on disk. Review any session again, or export individual sessions or your full history as clean Markdown or RFC-4180 CSV.</p>
+              <ul class="checkList">
+                <li>Mocks with Overall, Structure, Clarity, and Impact scores.</li>
+                <li>One-click Markdown and CSV export for all or single sessions.</li>
+                <li>Nothing leaves your computer.</li>
+              </ul>
+              <figure class="chapterFigure">
+                <img src="assets/screenshots/history.png" width="1000" height="1720" loading="lazy" alt="Ownora History tab with a saved behavioural mock session and a saved live answer.">
+                <figcaption>Real screenshot: saved sessions, stored on this computer only.</figcaption>
+              </figure>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section sectionShield" id="privacy-shield">
+      <div class="wrap">
+        <div class="sectionHead">
+          <p class="eyebrow">Privacy Shield · Verified on Windows 11</p>
+          <h2>Built to stay private — on your screen, not in your share.</h2>
+          <p class="sectionLede">Ownora enables OS-level capture protection by default (<code>WDA_EXCLUDEFROMCAPTURE</code> on Windows 10 2004+/11, <code>NSWindowSharingNone</code> on macOS), keeping your private workspace out of screen shares and screenshots in Zoom, Google Meet, Microsoft Teams, Slack, WhatsApp Desktop, and OBS.</p>
+        </div>
+
+        <div class="shieldGrid">
+          <div class="shieldStage">
+            <div class="shieldToolbar">
+              <div class="seg" role="tablist" aria-label="View mode">
+                <button type="button" role="tab" id="viewLocal" aria-selected="true" class="isActive">Your Screen</button>
+                <button type="button" role="tab" id="viewShared" aria-selected="false">What Screen Share Sees</button>
+              </div>
+              <span class="shieldBadge" id="shieldBadge">Local view · Visible to you</span>
+            </div>
+            <div class="mockDesktop" id="mockDesktop">
+              <div class="mockCallBar">
+                <span class="dotLive"></span> Zoom / Google Meet / Teams · Sharing screen
+                <span class="mockApps">Slack · WhatsApp</span>
+              </div>
+              <div class="mockCodePane">
+                <div class="codeHead">solution.py — Two Sum</div>
+                <pre><code>def two_sum(nums, target):
+    seen = {}
+    for i, n in enumerate(nums):
+        if target - n in seen:
+            return [seen[target - n], i]
+        seen[n] = i</code></pre>
+              </div>
+              <div class="mockOwnora" id="mockOwnora">
+                <div class="moHead">
+                  <span class="moDot"></span>
+                  <b>Ownora</b>
+                  <span class="moPill">Share-hide: ON</span>
+                </div>
+                <p class="moLine">“Use a hash map for O(n) time and O(n) space…”</p>
+                <div class="moChips"><span>Mini-HUD</span><span>Click-through</span><span>No taskbar</span></div>
+              </div>
+              <div class="mockTaskbar">
+                <span>Start</span>
+                <span>Meet</span>
+                <span>Code</span>
+                <span class="tbRight">▲ Hidden tray: Ownora</span>
+              </div>
+            </div>
+            <p class="smallNote shieldFootNote">Interactive illustration. Verified on Windows 11 with Win32 <code>GetWindowDisplayAffinity = 17</code> and pixel capture diff testing. Electron does not expose capture exclusion on Linux, and OS protection cannot block an external camera or some hardware capture devices. Follow the rules of any interview or platform you use.</p>
+          </div>
+
+          <div class="snapCard">
+            <p class="cardKicker">Try the overlay controls</p>
+            <h3>Snap to any corner. Shrink to a bar.</h3>
+            <p>Move Ownora instantly with <kbd>Ctrl/⌘</kbd>+<kbd>Alt</kbd>+<kbd>Arrows</kbd>, shrink it to a slim Mini-HUD (<kbd>Ctrl/⌘</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd>), or let clicks pass right through (<kbd>Ctrl/⌘</kbd>+<kbd>Shift</kbd>+<kbd>X</kbd>).</p>
+            <div class="snapBtns" role="group" aria-label="Snap window position">
+              <button type="button" class="snapBtn isActive" data-snap="top-right">Top-Right</button>
+              <button type="button" class="snapBtn" data-snap="top-left">Top-Left</button>
+              <button type="button" class="snapBtn" data-snap="top-center">Top-Center</button>
+              <button type="button" class="snapBtn" data-snap="bottom-right">Bottom-Right</button>
+              <button type="button" class="snapBtn" id="snapMiniBtn">Mini-HUD</button>
+              <button type="button" class="snapBtn" id="snapClickBtn">Click-through</button>
+            </div>
+            <div class="osCompat">
+              <div class="osCompatHead">Platform support</div>
+              <ul>
+                <li><span>Windows 10/11</span><b>Capture hide + tray + call audio</b></li>
+                <li><span>macOS</span><b>Capture hide + Dock hide + tray</b></li>
+                <li><span>Linux</span><b>Tray + taskbar hide (no capture API)</b></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="platformStrip" aria-label="Compatible meeting and call platforms">
+          <div class="platformLead">Works alongside your everyday call apps (Windows &amp; macOS capture protection):</div>
+          <div class="platformLogos">
+            <span class="platBadge"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="13" height="12" rx="2.5" fill="#00ac47"/><path d="M15 10l6-4v12l-6-4z" fill="#00832d"/><rect x="5" y="9" width="7" height="6" rx="1" fill="#fff"/></svg>Google Meet</span>
+            <span class="platBadge"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="#2d8cff"/><rect x="5.5" y="8.5" width="8.5" height="7" rx="1.5" fill="#fff"/><path d="M14.5 11l4-2.5v7L14.5 13z" fill="#fff"/></svg>Zoom</span>
+            <span class="platBadge"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="14" height="16" rx="2.5" fill="#5059c9"/><circle cx="17.5" cy="9.5" r="3" fill="#7b83eb"/><path d="M8 9h5v1.6h-1.7V15H9.7v-4.4H8z" fill="#fff"/></svg>Microsoft Teams</span>
+            <span class="platBadge"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="11" width="5" height="3" rx="1.5" fill="#36c5f0"/><rect x="11" y="4" width="3" height="6" rx="1.5" fill="#2eb67d"/><rect x="13" y="10" width="5" height="3" rx="1.5" fill="#e01e5a"/><rect x="10" y="14" width="3" height="6" rx="1.5" fill="#ecb22e"/></svg>Slack</span>
+            <span class="platBadge"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#25d366"/><path d="M9.5 8.5c.3-.5.7-.5 1-.2l1 1.4c.2.3.1.6-.1.9l-.5.6c.5.9 1.3 1.7 2.2 2.2l.6-.5c.3-.2.6-.3.9-.1l1.4 1c.3.3.3.7-.2 1-.9.6-2.2.7-3.4 0-1.5-.8-2.9-2.2-3.7-3.7-.7-1.2-.6-2.5.8-2.6z" fill="#fff"/></svg>WhatsApp</span>
+            <span class="platBadge"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#1b1f24"/><path d="M12 6.5a5.5 5.5 0 0 1 4.8 2.8c-1.5-.8-3.4-.3-4.2 1.2a3.1 3.1 0 0 0 1.4 4.2 5.5 5.5 0 0 1-7.4-3.7c.2-2.6 2.6-4.5 5.4-4.5z" fill="#fff"/></svg>OBS Studio</span>
+          </div>
+          <p class="smallNote platformLegal">Product names and icons identify OS display compatibility only and belong to their respective owners — not an endorsement or affiliation. See <a href="disclaimer.html">Disclaimer &amp; Trademarks</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section sectionCompare" id="compare">
+      <div class="wrap">
+        <div class="sectionHead">
+          <p class="eyebrow">Compare platforms</p>
+          <h2>Every paid cloud tool charges you to upload your resume.</h2>
+          <p class="sectionLede">Compare Ownora side-by-side against leading paid interview assistants. Pricing reflects publicly listed plans and may change — see <a href="disclaimer.html">Disclaimer</a>.</p>
+        </div>
+
+        <div class="compareLayout">
+          <div class="compareTableWrap">
+            <table class="compareTable">
+              <thead>
+                <tr>
+                  <th>Platform</th>
+                  <th>Pricing</th>
+                  <th>Runs locally?</th>
+                  <th>No sign-in?</th>
+                  <th>Instant fillers</th>
+                  <th>PDF/DOCX ATS</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="rowOwnora">
+                  <td><b>Ownora</b></td>
+                  <td><b>$0 forever</b></td>
+                  <td><b>Yes (100% local)</b></td>
+                  <td><b>Yes</b></td>
+                  <td><b>&lt;200 ms</b></td>
+                  <td><b>Yes (offline)</b></td>
+                </tr>
+                <tr>
+                  <td>ParakeetAI</td>
+                  <td>Paid plans / credits</td>
+                  <td>Cloud</td>
+                  <td>No (account)</td>
+                  <td>—</td>
+                  <td>Cloud</td>
+                </tr>
+                <tr>
+                  <td>LazyJobSeeker</td>
+                  <td>Credits + plans</td>
+                  <td>Cloud</td>
+                  <td>No (account)</td>
+                  <td>—</td>
+                  <td>Cloud</td>
+                </tr>
+                <tr>
+                  <td>Interview Hammer</td>
+                  <td>~$29.99 / mo</td>
+                  <td>Cloud</td>
+                  <td>No (account)</td>
+                  <td>—</td>
+                  <td>Limited / Pro</td>
+                </tr>
+                <tr>
+                  <td>InterviewBee</td>
+                  <td>Packs from ~$49</td>
+                  <td>Cloud</td>
+                  <td>No (account)</td>
+                  <td>—</td>
+                  <td>Cloud</td>
+                </tr>
+                <tr>
+                  <td>Beyz AI</td>
+                  <td>From ~$24.99 / mo</td>
+                  <td>Cloud</td>
+                  <td>No (account)</td>
+                  <td>—</td>
+                  <td>Cloud</td>
+                </tr>
+                <tr>
+                  <td>Interview Sidekick</td>
+                  <td>~$80 / mo</td>
+                  <td>Cloud</td>
+                  <td>No (account)</td>
+                  <td>—</td>
+                  <td>Cloud</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <aside class="savingsCard" aria-label="Annual savings calculator">
+            <p class="cardKicker">Savings calculator</p>
+            <h3>How much do you save?</h3>
+            <label for="calcPlan">Typical cloud tool price</label>
+            <select id="calcPlan">
+              <option value="29">$29 / month (starter plan)</option>
+              <option value="49" selected>$49 / month (credit pack avg)</option>
+              <option value="80">$80 / month (pro subscription)</option>
+            </select>
+            <label for="calcMonths">Months preparing: <b id="calcMonthsLabel">6 months</b></label>
+            <input type="range" id="calcMonths" min="1" max="12" value="6">
+            <div class="savingsTotal">
+              <span>You keep</span>
+              <b id="calcResult">$294</b>
+              <small>Ownora costs $0 — unlimited local runs.</small>
+            </div>
+            <a class="btn btnPrimary savingsCta" href="#install">Download Ownora Free <span aria-hidden="true">↓</span></a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section sectionAll" id="all">
+      <div class="wrap">
+        <div class="sectionHead">
+          <p class="eyebrow">Every feature · Animated story</p>
+          <h2>From download to confident answer, in six short steps.</h2>
+          <p class="sectionLede">Less reading, more seeing. Scroll or jump to any chapter to watch how Ownora works on your laptop.</p>
+        </div>
+
+        <nav class="storyNav" aria-label="Feature story chapters">
+          <a href="#story-1" class="isActive">01 Setup</a>
+          <a href="#story-2">02 Fillers</a>
+          <a href="#story-3">03 Resume</a>
+          <a href="#story-4">04 Vision &amp; Audio</a>
+          <a href="#story-5">05 HUD &amp; Privacy</a>
+          <a href="#story-6">06 Mock v2</a>
+        </nav>
+
+        <div class="storyTimeline">
+          <article class="storyStep" id="story-1">
+            <div class="storyCopy">
+              <span class="storyNum">Chapter 01</span>
+              <h3>One-click setup matches your laptop.</h3>
+              <p>Detects RAM, CPU, and GPU automatically, picks <code>gemma4:e2b</code>, <code>qwen3.5:4b</code>, or <code>qwen3.5:9b</code>, and pulls it with a live progress bar.</p>
+            </div>
+            <div class="storyVisual" aria-hidden="true">
+              <div class="svCard">
+                <div class="svRow"><span>RAM 16 GB · 16 Cores</span><b class="svBadge">Ready</b></div>
+                <div class="svBar"><i style="width: 78%"></i></div>
+                <small>Pulling qwen3.5:4b locally · 78%</small>
+              </div>
+            </div>
+          </article>
+
+          <article class="storyStep isAlt" id="story-2">
+            <div class="storyCopy">
+              <span class="storyNum">Chapter 02 · Signature feature</span>
+              <h3>Never freeze while the model thinks.</h3>
+              <p>Within <b>200 ms</b>, Ownora flashes natural pause-fillers while your full resume-backed answer streams right underneath. Click any opener to copy.</p>
+              <div class="fillerCats" role="group" aria-label="Filler line examples">
+                <button type="button" class="fCat isActive" data-fcat="behavioural">Behavioural</button>
+                <button type="button" class="fCat" data-fcat="technical">Technical</button>
+                <button type="button" class="fCat" data-fcat="coding">Coding</button>
+                <button type="button" class="fCat" data-fcat="hr">HR</button>
+              </div>
+            </div>
+            <div class="storyVisual">
+              <div class="svCard svFillers">
+                <div class="svRow"><span>Instant openers</span><b class="svBadge">&lt;200 ms</b></div>
+                <div class="svChips" id="storyFillerChips">
+                  <span>“That’s a great question — let me walk through a real example.”</span>
+                  <span>“Sure, I ran into something very similar on a recent project.”</span>
+                  <span>“Good one — here’s the situation and how I approached it.”</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="storyStep" id="story-3">
+            <div class="storyCopy">
+              <span class="storyNum">Chapter 03</span>
+              <h3>Drop in your real PDF or DOCX resume.</h3>
+              <p>Zero cloud uploads. Pure-local parser reads PDF, DOCX, TXT, and MD files and returns a 0–100 ATS score with missing keywords instantly.</p>
+            </div>
+            <div class="storyVisual" aria-hidden="true">
+              <div class="svCard">
+                <div class="svRow"><span>resume_final.docx</span><b class="svBadge">82 / 100</b></div>
+                <div class="svTags"><span class="ok">React</span><span class="ok">SQL</span><span class="ok">Node</span><span class="miss">+ Docker</span></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="storyStep isAlt" id="story-4">
+            <div class="storyCopy">
+              <span class="storyNum">Chapter 04</span>
+              <h3>Hear the call. Read any coding screen.</h3>
+              <p>Windows loopback audio captures spoken questions automatically (with Fix &amp; Try again). Drag-capture or paste coding screenshots for local vision analysis (<code>qwen2.5vl:3b</code>).</p>
+            </div>
+            <div class="storyVisual" aria-hidden="true">
+              <div class="svCard">
+                <div class="svRow"><span>Region capture · Ctrl+Alt+C</span><b class="svBadge">Local vision</b></div>
+                <code class="svCode">O(n) Hash Map · Clean solution streamed</code>
+              </div>
+            </div>
+          </article>
+
+          <article class="storyStep" id="story-5">
+            <div class="storyCopy">
+              <span class="storyNum">Chapter 05</span>
+              <h3>Shrink, snap, click through, hide.</h3>
+              <p>Frameless header, tray-only icon, Mini-HUD (<code>Ctrl/⌘+Shift+M</code>), click-through (<code>Ctrl/⌘+Shift+X</code>), corner snap (<code>Ctrl/⌘+Alt+Arrows</code>), opacity slider, and capture protection (Win/macOS).</p>
+            </div>
+            <div class="storyVisual" aria-hidden="true">
+              <div class="svCard svHud">
+                <div class="svRow"><b>Ownora · Mini-HUD</b><span class="svBadge">Share-hide: ON</span></div>
+                <small>Hidden from taskbar · Lives in system tray</small>
+              </div>
+            </div>
+          </article>
+
+          <article class="storyStep isAlt" id="story-6">
+            <div class="storyCopy">
+              <span class="storyNum">Chapter 06</span>
+              <h3>Mock Interview v2 with rubric &amp; export.</h3>
+              <p>Five formats, live <code>mm:ss</code> timer, Structure / Clarity / Impact bars out of 10, one-click follow-up questions, and Markdown or CSV history export.</p>
+            </div>
+            <div class="storyVisual" aria-hidden="true">
+              <div class="svCard svRubric">
+                <div class="svMeter"><span>Structure</span><div><i style="width:85%"></i></div><b>8.5</b></div>
+                <div class="svMeter"><span>Clarity</span><div><i style="width:90%"></i></div><b>9.0</b></div>
+                <div class="svMeter"><span>Impact</span><div><i style="width:75%"></i></div><b>7.5</b></div>
+                <small>Export: Markdown · RFC-4180 CSV</small>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section sectionTry" id="try">
+      <div class="wrap">
+        <div class="sectionHead">
+          <p class="eyebrow">Try it here</p>
+          <h2>See the coach work, before you install it.</h2>
+          <p class="sectionLede">The ATS check below uses the real rule set from the app, running in this page. The answer and call demos are clearly marked samples.</p>
+        </div>
+
+        <div class="demoShell">
+          <div class="demoTabs" role="tablist" aria-label="Demos">
+            <button class="demoTab isOn" type="button" role="tab" aria-selected="true" aria-controls="demo-ats" id="tab-ats" data-demo="ats">ATS check <span class="tag tagReal">real</span></button>
+            <button class="demoTab" type="button" role="tab" aria-selected="false" aria-controls="demo-answer" id="tab-answer" tabindex="-1" data-demo="answer">Answer <span class="tag">sample</span></button>
+            <button class="demoTab" type="button" role="tab" aria-selected="false" aria-controls="demo-call" id="tab-call" tabindex="-1" data-demo="call">Call audio <span class="tag">simulation</span></button>
+          </div>
+
+          <section class="demoPanel isOn" id="demo-ats" role="tabpanel" aria-labelledby="tab-ats">
+            <div class="demoGrid">
+              <div class="demoForm">
+                <label for="demoResume">Resume</label>
+                <textarea id="demoResume" rows="8" spellcheck="false">Priya Sharma
+priya@example.com | Bengaluru, India
+
+Experience
+Backend Engineer, TCS (2022 - now)
+- Rebuilt the billing API in Node.js and Express for 40,000 users.
+- Added Redis caching and safe retries. Errors fell by 30%.
+- Led a team of 3 engineers and ran weekly code reviews.
+
+Projects
+Interview coach desktop app: Electron, local model, speech to text.
+
+Skills
+JavaScript, TypeScript, Node.js, Express, Redis, PostgreSQL, Docker, AWS, Git, Jest</textarea>
+                <label for="demoJd" style="margin-top:14px">Job description</label>
+                <textarea id="demoJd" rows="6" spellcheck="false">We are hiring a Backend Engineer to build reliable APIs for our payments platform.
+
+You will design REST services, improve database performance and lead code reviews. Experience with Node.js, PostgreSQL, Redis, Docker and AWS is required. Familiarity with TypeScript, Kubernetes, GraphQL and CI/CD is a plus. You will work with product managers and mentor junior engineers.</textarea>
+                <div class="demoActions">
+                  <button class="btn btnPrimary btnSmall" type="button" id="btnAtsDemo">Check this resume</button>
+                  <span class="inlineNote">Runs only in your browser.</span>
+                </div>
+              </div>
+              <div class="demoOut">
+                <p class="outLabel">Result <span>real logic · no upload</span></p>
+                <div id="atsOut" aria-live="polite">
+                  <div class="placeholderOut">
+                    <div class="scoreDial" aria-hidden="true"><span>—</span></div>
+                    <p>Add a resume and a job post, then press <b>Check this resume</b>.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="demoPanel" id="demo-answer" role="tabpanel" aria-labelledby="tab-answer" hidden>
+            <div class="demoGrid">
+              <div class="demoForm">
+                <label for="demoQuestion">Sample question</label>
+                <select id="demoQuestion">
+                  <option value="0">Tell me about a time you solved a hard problem at work.</option>
+                  <option value="1">Why do you want this job?</option>
+                  <option value="2">Tell me about a time you had a conflict with a teammate.</option>
+                </select>
+                <p class="demoNote">Click <b>Show answer</b> to preview how Ownora works: 3 tailored instant opening lines appear immediately (in &lt;200 ms in the real app — click any chip to copy), right before the simulated answer streams in. This sample uses fixed text.</p>
+                <div class="demoActions">
+                  <button class="btn btnPrimary btnSmall" type="button" id="btnAnswerDemo">Show answer</button>
+                  <button class="btn btnQuiet btnSmall" type="button" id="btnAnswerReset">Clear</button>
+                </div>
+              </div>
+              <div class="demoOut">
+                <p class="outLabel">Live preview <span id="answerMeta">sample · fixed text</span></p>
+                <div class="fillerPreview" id="demoFillerPreview" hidden aria-live="polite">
+                  <div class="fillerHead">
+                    <span class="fillerTitle">Instant opening lines</span>
+                    <span class="fillerBadge">&lt;200 ms · click to copy</span>
+                  </div>
+                  <div class="fillerChips" id="demoFillerChips"></div>
+                </div>
+                <div class="answerBox" aria-live="polite">
+                  <p class="answerText" id="demoAnswerText"><span class="placeholder">Press “Show answer” to see instant opening lines and the streamed answer.</span></p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="demoPanel" id="demo-call" role="tabpanel" aria-labelledby="tab-call" hidden>
+            <div class="demoGrid demoGridCall">
+              <div class="callStage">
+                <div class="meeting">
+                  <div class="meetingBar"><i class="dot red"></i><i class="dot amber"></i><i class="dot green"></i><em>Interview · simulated</em></div>
+                  <div class="meetingBody">
+                    <div class="callWave" id="callWave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                    <p class="callPerson">Interviewer</p>
+                    <p class="callLine" id="callLine">“…”</p>
+                    <p class="callStatus" id="callStatus">not listening</p>
+                  </div>
+                </div>
+                <div class="demoActions">
+                  <button class="btn btnPrimary btnSmall" type="button" id="btnCallDemo">Start the demo</button>
+                  <button class="btn btnQuiet btnSmall" type="button" id="btnCallReset">Reset</button>
+                </div>
+                <p class="demoNote">This is a visual simulation. It does not capture your sound and it does not call a model.</p>
+              </div>
+              <div class="demoOut">
+                <p class="outLabel">Transcript <span>what the app hears</span></p>
+                <div class="transcriptBox" id="callTranscript" aria-live="polite"><span class="placeholder">The interviewer's question appears here.</span></div>
+                <p class="outLabel" style="margin-top:16px">Answer <span>starts automatically</span></p>
+                <div class="answerBox answerBoxDark">
+                  <p class="answerText small" id="callAnswer"><span class="placeholder">Starts after a question lands.</span></p>
+                </div>
+                <div class="recent">
+                  <p class="outLabel" style="margin-top:16px">Recent questions <span>last 5</span></p>
+                  <div id="callRecent"><p class="placeholder small">Captured questions show here with Fix and Try again.</p></div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="section sectionInstall" id="install">
+      <div class="wrap">
+        <div class="sectionHead">
+          <p class="eyebrow">Install</p>
+          <h2>Three steps. One local coach.</h2>
+          <p class="sectionLede">Ownora v0.1.0 now ships a Windows installer. macOS and Linux still run from source today. The app is the same on all three systems; call audio is Windows only.</p>
+        </div>
+
+        <div class="installGrid">
+          <aside class="downloadCard">
+            <span class="realTag">Version 0.1.0</span>
+            <h3>Get Ownora</h3>
+            <p>Pick the file for your system. The Windows installer is ready. macOS and Linux run from source today; installers for them are built in CI.</p>
+            <div class="downloadButtons">
+              <a class="btn btnPrimary" href="assets/Ownora-Setup-0.1.0.exe" download>Windows installer (.exe) <span aria-hidden="true">↓</span></a>
+              <a class="btn btnQuiet" href="assets/ownora-0.1.0-source.zip" download>Source zip (all systems) <span aria-hidden="true">↓</span></a>
+            </div>
+            <dl class="facts">
+              <div><dt>Windows</dt><dd>Installer, about 116 MB</dd></div>
+              <div><dt>macOS / Linux</dt><dd>Source zip, about 47 KB</dd></div>
+              <div><dt>Needs</dt><dd>Node.js 22+ for source runs, plus a local model</dd></div>
+              <div><dt>Voice</dt><dd>Local speech server (optional)</dd></div>
+              <div><dt>Price</dt><dd>Free. No account.</dd></div>
+            </dl>
+            <p class="finePrint">The Windows installer is not signed yet, so Windows SmartScreen may warn on first run. Keep the folder for source runs; Ownora reads and writes only its own local files.</p>
+          </aside>
+
+          <div class="installBox">
+            <div class="installTop">
+              <div class="osTabs" role="tablist" aria-label="Operating system">
+                <button class="osTab isOn" type="button" role="tab" aria-selected="true" aria-controls="os-win" id="tab-win" data-os="win">Windows</button>
+                <button class="osTab" type="button" role="tab" aria-selected="false" aria-controls="os-mac" id="tab-mac" tabindex="-1" data-os="mac">macOS</button>
+                <button class="osTab" type="button" role="tab" aria-selected="false" aria-controls="os-lin" id="tab-lin" tabindex="-1" data-os="lin">Linux</button>
+              </div>
+              <span class="inlineNote">Call audio: Windows only</span>
+            </div>
+
+            <div class="osPanel isOn" id="os-win" role="tabpanel" aria-labelledby="tab-win">
+              <ol class="steps">
+                <li>
+                  <b>Use the Windows installer, or the source.</b>
+                  <p>The button on the left downloads the installer. For a source run, download the source zip instead and unzip it.</p>
+                </li>
+                <li>
+                  <b>Install Node.js 22 or newer.</b>
+                  <p>Get it from <a href="https://nodejs.org" target="_blank" rel="noopener">nodejs.org</a>. The LTS installer is fine.</p>
+                </li>
+                <li>
+                  <b>Install and start the app.</b>
+                  <p>Open PowerShell in the folder and run:</p>
+                  <div class="cmd"><code>npm install</code><button class="copy" type="button" data-copy="npm install">Copy</button></div>
+                  <div class="cmd"><code>npm start</code><button class="copy" type="button" data-copy="npm start">Copy</button></div>
+                </li>
+                <li>
+                  <b>Add a local model.</b>
+                  <p>Install <a href="https://ollama.com" target="_blank" rel="noopener">Ollama</a>, then run:</p>
+                  <div class="cmd"><code>ollama pull qwen3.5:4b</code><button class="copy" type="button" data-copy="ollama pull qwen3.5:4b">Copy</button></div>
+                  <p class="smallNote">In Ownora Settings: type Ollama, URL http://127.0.0.1:11434, model qwen3.5:4b. Press Find models, then Save.</p>
+                </li>
+                <li>
+                  <b>Add voice (optional).</b>
+                  <p>For the mic and call audio, install the local speech server:</p>
+                  <div class="cmd"><code>pip install faster-whisper-server "av&lt;19"</code><button class="copy" type="button" data-copy="pip install faster-whisper-server &quot;av&lt;19&quot;">Copy</button></div>
+                  <div class="cmd"><code>faster-whisper-server base.en --host 127.0.0.1 --port 8000</code><button class="copy" type="button" data-copy="faster-whisper-server base.en --host 127.0.0.1 --port 8000">Copy</button></div>
+                  <p class="smallNote">In Settings, set the speech URL to http://127.0.0.1:8000/v1 and the model to whisper-1. Ownora can start this server for you after the first setup.</p>
+                </li>
+              </ol>
+            </div>
+
+            <div class="osPanel" id="os-mac" role="tabpanel" aria-labelledby="tab-mac" hidden>
+              <ol class="steps">
+                <li>
+                  <b>Download and unzip the source.</b>
+                  <p>Use the button on the left. Keep the folder in your home directory.</p>
+                </li>
+                <li>
+                  <b>Install Node.js 22 or newer.</b>
+                  <p>Get it from <a href="https://nodejs.org" target="_blank" rel="noopener">nodejs.org</a>, or use Homebrew if you already have it.</p>
+                </li>
+                <li>
+                  <b>Install and start the app.</b>
+                  <p>Open Terminal in the folder and run:</p>
+                  <div class="cmd"><code>npm install</code><button class="copy" type="button" data-copy="npm install">Copy</button></div>
+                  <div class="cmd"><code>npm start</code><button class="copy" type="button" data-copy="npm start">Copy</button></div>
+                </li>
+                <li>
+                  <b>Add a local model.</b>
+                  <p>Install <a href="https://ollama.com" target="_blank" rel="noopener">Ollama</a>, then run:</p>
+                  <div class="cmd"><code>ollama pull qwen3.5:4b</code><button class="copy" type="button" data-copy="ollama pull qwen3.5:4b">Copy</button></div>
+                  <p class="smallNote">In Ownora Settings: type Ollama, URL http://127.0.0.1:11434, model qwen3.5:4b. Press Find models, then Save.</p>
+                </li>
+                <li>
+                  <b>Add voice (optional).</b>
+                  <p>The mic works on macOS. Call audio capture does not. Install the speech server for the mic:</p>
+                  <div class="cmd"><code>pip3 install faster-whisper-server "av&lt;19"</code><button class="copy" type="button" data-copy="pip3 install faster-whisper-server &quot;av&lt;19&quot;">Copy</button></div>
+                  <div class="cmd"><code>faster-whisper-server base.en --host 127.0.0.1 --port 8000</code><button class="copy" type="button" data-copy="faster-whisper-server base.en --host 127.0.0.1 --port 8000">Copy</button></div>
+                  <p class="smallNote">On Apple silicon, macOS may ask for microphone permission the first time. Allow it.</p>
+                </li>
+              </ol>
+            </div>
+
+            <div class="osPanel" id="os-lin" role="tabpanel" aria-labelledby="tab-lin" hidden>
+              <ol class="steps">
+                <li>
+                  <b>Download and unzip the source.</b>
+                  <p>Use the button on the left, or copy the folder to your home directory.</p>
+                </li>
+                <li>
+                  <b>Install Node.js 22 or newer.</b>
+                  <p>Use your package manager or <a href="https://nodejs.org" target="_blank" rel="noopener">nodejs.org</a>. Check with <code>node --version</code>.</p>
+                </li>
+                <li>
+                  <b>Install and start the app.</b>
+                  <p>Open a terminal in the folder and run:</p>
+                  <div class="cmd"><code>npm install</code><button class="copy" type="button" data-copy="npm install">Copy</button></div>
+                  <div class="cmd"><code>npm start</code><button class="copy" type="button" data-copy="npm start">Copy</button></div>
+                </li>
+                <li>
+                  <b>Add a local model.</b>
+                  <p>Install <a href="https://ollama.com" target="_blank" rel="noopener">Ollama</a>, then run:</p>
+                  <div class="cmd"><code>ollama pull qwen3.5:4b</code><button class="copy" type="button" data-copy="ollama pull qwen3.5:4b">Copy</button></div>
+                  <p class="smallNote">In Ownora Settings: type Ollama, URL http://127.0.0.1:11434, model qwen3.5:4b. Press Find models, then Save.</p>
+                </li>
+                <li>
+                  <b>Add voice (optional).</b>
+                  <p>The mic works on Linux. Call audio capture does not. Install the speech server:</p>
+                  <div class="cmd"><code>pip install faster-whisper-server "av&lt;19"</code><button class="copy" type="button" data-copy="pip install faster-whisper-server &quot;av&lt;19&quot;">Copy</button></div>
+                  <div class="cmd"><code>faster-whisper-server base.en --host 127.0.0.1 --port 8000</code><button class="copy" type="button" data-copy="faster-whisper-server base.en --host 127.0.0.1 --port 8000">Copy</button></div>
+                  <p class="smallNote">If Electron does not start, install the usual desktop libraries for your distribution. The README lists the steps.</p>
+                </li>
+              </ol>
+            </div>
+
+            <div class="installFoot">
+              <p><b>Skip the manual model commands?</b> Open Ownora <b>Settings → Model setup wizard</b> to detect your RAM, CPU, and GPU, pick the recommended model (<code>gemma4:e2b</code>, <code>qwen3.5:4b</code>, or <code>qwen3.5:9b</code>), install Ollama, and pull with live progress. Add <code>qwen2.5vl:3b</code> or <code>gemma4</code> if you want coding screenshot analysis.</p>
+              <p><b>macOS and Linux from source?</b> Yes. Those two still run from source today. Call audio loopback is Windows-only, and screen-share capture protection is supported on Windows &amp; macOS only (not Electron on Linux).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section sectionFaq" id="faq">
+      <div class="wrap">
+        <div class="sectionHead">
+          <p class="eyebrow">FAQ · Story Mode</p>
+          <h2>Every question, answered like a walkthrough.</h2>
+          <p class="sectionLede">Step through the essentials — click any question on the left or use Next to follow the story.</p>
+        </div>
+
+        <div class="faqStory" id="faqStory">
+          <div class="faqList" role="tablist" aria-label="Frequently asked questions">
+            <button type="button" class="faqItem isActive" role="tab" aria-selected="true" data-faq="0">
+              <span class="faqNum">01</span>
+              <span class="faqMeta"><small>Pricing</small><b>Is Ownora really free forever?</b></span>
+            </button>
+            <button type="button" class="faqItem" role="tab" aria-selected="false" data-faq="1">
+              <span class="faqNum">02</span>
+              <span class="faqMeta"><small>Offline</small><b>Do I need internet to use it?</b></span>
+            </button>
+            <button type="button" class="faqItem" role="tab" aria-selected="false" data-faq="2">
+              <span class="faqNum">03</span>
+              <span class="faqMeta"><small>Platforms</small><b>Does it work on macOS and Linux?</b></span>
+            </button>
+            <button type="button" class="faqItem" role="tab" aria-selected="false" data-faq="3">
+              <span class="faqNum">04</span>
+              <span class="faqMeta"><small>Privacy</small><b>Where does my data go?</b></span>
+            </button>
+            <button type="button" class="faqItem" role="tab" aria-selected="false" data-faq="4">
+              <span class="faqNum">05</span>
+              <span class="faqMeta"><small>Capture Shield</small><b>Does Ownora hide during screen sharing?</b></span>
+            </button>
+            <button type="button" class="faqItem" role="tab" aria-selected="false" data-faq="5">
+              <span class="faqNum">06</span>
+              <span class="faqMeta"><small>Models</small><b>Do I need a GPU, and which model?</b></span>
+            </button>
+            <button type="button" class="faqItem" role="tab" aria-selected="false" data-faq="6">
+              <span class="faqNum">07</span>
+              <span class="faqMeta"><small>Controls</small><b>Can I shrink, click through, or remap keys?</b></span>
+            </button>
+          </div>
+
+          <article class="faqStage" aria-live="polite">
+            <div class="faqProgress"><i id="faqProgressBar" style="width: 14.3%"></i></div>
+            <div class="faqStageHead">
+              <span class="faqStageTag" id="faqStageTag">Chapter 01 · Pricing</span>
+              <span class="faqCounter" id="faqCounter">1 / 7</span>
+            </div>
+            <h3 id="faqStageQ">Is Ownora really free forever?</h3>
+            <p id="faqStageA">Yes. There is no account, no subscription, no credit pack, and no ad. The download includes the desktop app and full source. Open-weight models and local speech tools are free and run on your own machine.</p>
+            <div class="faqStageFoot">
+              <a class="btn btnPrimary btnSmall" id="faqStageCta" href="#install">Download Free →</a>
+              <div class="faqPager">
+                <button type="button" class="btn btnQuiet btnSmall" id="faqPrev">← Prev</button>
+                <button type="button" class="btn btnQuiet btnSmall" id="faqNext">Next →</button>
+              </div>
+            </div>
+            <div class="faqSeoFallback" hidden>
+              <p>Does Ownora work offline? Yes after the initial app and model download.</p>
+              <p>Does it work on macOS and Linux? Yes for local AI, PDF/DOCX import, vision, Mini-HUD, click-through, tray, and hotkeys. Screen-share capture protection is Windows &amp; macOS only; call audio loopback is Windows only.</p>
+              <p>Where does my data go? Everything stays in your local Ownora folder on disk with zero telemetry.</p>
+              <p>Does Ownora hide during screen sharing? Yes on Windows 10 (2004+)/11 (WDA_EXCLUDEFROMCAPTURE) and macOS (NSWindowSharingNone). Not supported by Electron on Linux and cannot block physical cameras.</p>
+              <p>Which model should I pick? gemma4:e2b (&lt;10 GB RAM), qwen3.5:4b (10–19 GB), qwen3.5:9b (20+ GB/GPU), and qwen2.5vl:3b for coding screenshots.</p>
+              <p>Shortcuts: Mini-HUD Ctrl/⌘+Shift+M, Click-through Ctrl/⌘+Shift+X, Snap corners Ctrl/⌘+Alt+Arrows, Answer Ctrl/⌘+Shift+A.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="wrap ctaRow">
+        <div>
+          <p class="eyebrow light">Ready when you are</p>
+          <h2>Your next interview starts quieter.</h2>
+          <p>Download the source, add a local model, and practise once tonight.</p>
+        </div>
+        <div class="ctaActions">
+          <a class="btn btnCream" href="assets/ownora-0.1.0-source.zip" download>Download Ownora <span aria-hidden="true">↓</span></a>
+          <a class="btn btnOutline" href="https://github.com/ganeshkrishnareddy/ownora" target="_blank" rel="noopener">⭐ Star on GitHub</a>
+          <a class="btn btnCoffee" href="https://buymeacoffee.com/pganeshkrik" target="_blank" rel="noopener">☕ Buy me a coffee</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="siteFoot">
+    <div class="wrap footRow">
+      <a class="brand" href="#top" aria-label="Ownora home">
+        <svg class="brandMark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <defs><linearGradient id="bm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#136a4f"/><stop offset="1" stop-color="#0a3e2f"/></linearGradient></defs>
+          <rect width="64" height="64" rx="17" fill="url(#bm)"/>
+          <path d="M 30 18 A 14 14 0 1 0 30 46" fill="none" stroke="#f8f4ea" stroke-width="5" stroke-linecap="round"/>
+          <rect x="44" y="28" width="3" height="8" rx="1.5" fill="#9be8c4"/>
+          <rect x="49" y="24" width="3" height="16" rx="1.5" fill="#9be8c4"/>
+          <rect x="54" y="30" width="3" height="6" rx="1.5" fill="#9be8c4"/>
+        </svg>
+        <span class="brandWord">ownora</span>
+      </a>
+      <nav class="footNav" aria-label="Footer">
+        <a href="#privacy-shield">Privacy Shield</a>
+        <a href="#compare">Compare</a>
+        <a href="#all">Story</a>
+        <a href="#install">Install</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="cookies.html">Cookies</a>
+        <a href="security.html">Security</a>
+        <a href="disclaimer.html">Disclaimer</a>
+        <a href="contact.html">Contact</a>
+        <a href="https://github.com/ganeshkrishnareddy/ownora" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://buymeacoffee.com/pganeshkrik" target="_blank" rel="noopener">☕ Buy me a coffee</a>
+      </nav>
+      <p class="footNote">Ownora v0.1.0 · Built in India for global candidates. 100% local, free, no account. <span>© 2026 Ownora</span></p>
+    </div>
+  </footer>
+
+  <div class="coffeeModalBackdrop" id="coffeeModal" hidden role="dialog" aria-modal="true" aria-labelledby="coffeeModalTitle">
+    <div class="coffeeModal">
+      <button type="button" class="coffeeModalClose" id="coffeeModalClose" aria-label="Close popup">&times;</button>
+      <div class="coffeeModalIcon" aria-hidden="true">☕</div>
+      <h2 id="coffeeModalTitle">Thanks for downloading Ownora!</h2>
+      <p>Your download has started. Ownora is <strong>100% free</strong> with no ads, no accounts, and no subscriptions.</p>
+      <p class="coffeeModalSub">Since this is a one-time download, you may never visit this page again. A quick <strong>GitHub star</strong> helps others discover Ownora — and a coffee helps keep it free and improving.</p>
+      <div class="coffeeModalActions">
+        <a class="btn btnPrimary" href="https://github.com/ganeshkrishnareddy/ownora" target="_blank" rel="noopener" id="coffeeModalStar">⭐ Star on GitHub</a>
+        <a class="btn btnCoffee" href="https://buymeacoffee.com/pganeshkrik" target="_blank" rel="noopener" id="coffeeModalGo">☕ Buy me a coffee</a>
+        <button type="button" class="btn btnQuiet" id="coffeeModalLater">Maybe later</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="script.js"></script>
+  <script type="module" src="chatbot.js"></script>
+</body>
+</html>
