@@ -1,4 +1,4 @@
-import { analyzeAts } from './assets/ats.mjs';
+import { analyzeAts } from './assets/ats.js';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];

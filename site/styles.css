@@ -1702,9 +1702,31 @@ code { font-family: var(--mono); font-size: .88em; background: var(--paper-2); b
 .platformLegal { margin-top: 12px; color: var(--muted-2); }
 
 .compareTable tr.rowOwnora td {
-  background: rgba(15, 90, 67, 0.08);
+  background: linear-gradient(90deg, rgba(15, 90, 67, 0.13), rgba(155, 232, 196, 0.16));
   color: var(--green-deep);
+  border-top: 2px solid var(--green);
+  border-bottom: 2px solid var(--green);
+  position: relative;
 }
+.compareTable tr.rowOwnora td:first-child { border-left: 3px solid var(--green); }
+.compareTable tbody tr {
+  transition: background .18s ease, transform .18s ease;
+}
+.compareTable tbody tr:not(.rowOwnora):hover td {
+  background: rgba(15, 90, 67, 0.04);
+}
+.cmpYes {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(15, 90, 67, 0.14);
+  color: var(--green-deep);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+.cmpNo { color: var(--muted-2); font-size: 12.5px; }
 
 /* ---------- Animated 6-chapter Feature Story ---------- */
 

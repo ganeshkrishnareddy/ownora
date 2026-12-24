@@ -3,7 +3,7 @@
   "productName": "Ownora",
   "version": "0.1.0",
   "author": "Ownora",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "description": "Private, local-first interview coach. Runs on your own computer. Free, no account, no ads.",
   "type": "module",
   "main": "main.js",

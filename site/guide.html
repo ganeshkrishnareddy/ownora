@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>First-Time Setup Guide — Ownora</title>
+  <meta name="description" content="Get Ownora running locally in under 10 minutes: install the app, Ollama, a recommended AI model, and Whisper voice input.">
+  <link rel="canonical" href="https://ownora.online/guide.html">
+  <meta name="theme-color" content="#f7f3ea">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="siteHeader" id="siteHeader">
+    <div class="wrap headerRow">
+      <a class="brand" href="index.html" aria-label="Ownora home">
+        <svg class="brandMark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><defs><linearGradient id="bm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#136a4f"/><stop offset="1" stop-color="#0a3e2f"/></linearGradient></defs><rect width="64" height="64" rx="17" fill="url(#bm)"/><path d="M 30 18 A 14 14 0 1 0 30 46" fill="none" stroke="#f8f4ea" stroke-width="5" stroke-linecap="round"/><rect x="44" y="28" width="3" height="8" rx="1.5" fill="#9be8c4"/><rect x="49" y="24" width="3" height="16" rx="1.5" fill="#9be8c4"/><rect x="54" y="30" width="3" height="6" rx="1.5" fill="#9be8c4"/></svg>
+        <span class="brandWord">ownora</span>
+      </a>
+      <nav class="nav isOpenStatic" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="guide.html" aria-current="page">Setup Guide</a>
+        <a href="index.html#faq">FAQ</a>
+        <a href="contact.html">Contact</a>
+        <a class="btn btnSmall navCta" href="https://github.com/ganeshkrishnareddy/ownora/releases/download/v0.1.0/Ownora-Setup-0.1.0.exe" download>Download</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="legalMain">
+    <div class="wrap legalWrap">
+      <p class="eyebrow">10-Minute Quick Start</p>
+      <h1>First-time setup guide</h1>
+      <p class="legalLede">Go from download to your first offline mock interview in four simple steps — no account, no API keys, no cloud.</p>
+
+      <article class="legalBody">
+        <h2>Step 1 — Install Ownora</h2>
+        <p><strong>Windows:</strong> download <a href="https://github.com/ganeshkrishnareddy/ownora/releases/download/v0.1.0/Ownora-Setup-0.1.0.exe" download>Ownora-Setup-0.1.0.exe</a> and run it. If Windows SmartScreen warns because v0.1 is unsigned, click <em>More info → Run anyway</em>.</p>
+        <p><strong>macOS / Linux:</strong> clone the repo and run <code>npm install && npm start</code> (requires Node.js 22+).</p>
+
+        <h2>Step 2 — Run the built-in Setup Wizard</h2>
+        <p>Open <strong>Settings → Model setup wizard → Detect my hardware</strong>. Ownora inspects your RAM, CPU, and GPU and recommends the best free local model:</p>
+        <ul>
+          <li><strong>Under 10 GB RAM (CPU-only):</strong> <code>gemma4:e2b</code></li>
+          <li><strong>10–19 GB RAM or modest GPU:</strong> <code>qwen3.5:4b</code></li>
+          <li><strong>20+ GB RAM or 8 GB+ NVIDIA GPU:</strong> <code>qwen3.5:9b</code></li>
+          <li><strong>Optional coding screenshots:</strong> <code>qwen2.5vl:3b</code></li>
+        </ul>
+        <p>Click <strong>Install Ollama</strong> (uses <code>winget</code> on Windows), then click <strong>Pull model</strong> and watch the live progress bar.</p>
+
+        <h2>Step 3 — Enable Whisper voice input (optional)</h2>
+        <p>Click <strong>Install Whisper (voice)</strong> inside the same Setup Wizard card. Ownora installs <code>faster-whisper-server</code> with <code>av&lt;19</code> automatically if Python 3 is present, sets <code>http://127.0.0.1:8000/v1</code>, and auto-starts both Ollama and Whisper on future launches.</p>
+
+        <h2>Step 4 — Import your resume &amp; run your first mock</h2>
+        <ol>
+          <li>Open the <strong>Resume</strong> tab and click <strong>Import PDF / DOCX / TXT</strong>.</li>
+          <li>Paste a target job description and click <strong>Check ATS match</strong>.</li>
+          <li>Open the <strong>Mock</strong> tab, pick <em>Behavioural</em>, and press <strong>Start mock</strong>.</li>
+          <li>Review your <strong>Overall / Structure / Clarity / Impact</strong> rubric and export to Markdown or CSV from <strong>History</strong>.</li>
+        </ol>
+
+        <h2>Helpful shortcuts</h2>
+        <ul>
+          <li><code>Ctrl/⌘+Shift+A</code> — Ask for an answer from any window</li>
+          <li><code>Ctrl/⌘+Shift+H</code> — Show / hide Ownora from the system tray</li>
+          <li><code>Ctrl/⌘+Shift+M</code> — Toggle compact Mini-HUD bar</li>
+          <li><code>Ctrl/⌘+Shift+X</code> — Toggle click-through mode</li>
+          <li><code>Ctrl/⌘+Alt+C</code> — Capture coding problem screenshot</li>
+          <li><code>Ctrl/⌘+Alt+Arrows</code> — Snap window to screen corners</li>
+        </ul>
+      </article>
+    </div>
+  </main>
+
+  <footer class="siteFoot">
+    <div class="wrap footRow">
+      <p class="footNote">Ownora v0.1.0 · MIT License · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="contact.html">Contact</a> · <a href="https://github.com/ganeshkrishnareddy/ownora" target="_blank" rel="noopener">GitHub</a> · <a href="https://buymeacoffee.com/pganeshkrik" target="_blank" rel="noopener">Buy me a coffee</a></p>
+    </div>
+  </footer>
+  <script type="module" src="chatbot.js"></script>
+</body>
+</html>
