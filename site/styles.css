@@ -1465,6 +1465,28 @@ code { font-family: var(--mono); font-size: .88em; background: var(--paper-2); b
 @media (max-width: 900px) {
   .featureList { grid-template-columns: repeat(2, 1fr); }
 }
+.mobileQuickCta { display: none; }
+@media (max-width: 860px) {
+  .mobileQuickCta {
+    display: inline-flex;
+    margin-left: auto;
+    padding: 8px 14px;
+    font-size: 13px;
+    background: var(--green);
+    color: var(--surface);
+  }
+  .menuBtn { margin-left: 0 !important; }
+  .nav.isOpen .coffeeNavIcon {
+    align-self: center;
+    margin: 12px auto 0;
+  }
+  .nav.isOpen .navCta {
+    margin: 12px 0 0;
+    width: 100%;
+    justify-content: center;
+  }
+}
+
 /* ---------- Mobile-friendly Tour & Screenshot fix ---------- */
 .chapter img, .chapterShot, .chapterImg, .tourVisual img, .windowCrop img, .windowCropTall img {
   width: 100% !important;
