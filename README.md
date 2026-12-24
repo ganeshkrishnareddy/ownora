@@ -14,7 +14,7 @@ Built in India for global candidates. Your resume stays on your PC — powered b
 [![Website](https://img.shields.io/badge/website-ownora.online-0f5a43?style=flat-square)](https://ownora.online)
 [![Support](https://img.shields.io/badge/Buy%20me%20a%20coffee-Support-ffdd00?style=flat-square&logo=buymeacoffee&logoColor=17201a)](https://buymeacoffee.com/pganeshkrik)
 
-[Website](https://ownora.online) · [Download Windows (.exe)](https://github.com/ganeshkrishnareddy/ownora/releases/download/v0.2.1/Ownora.Setup.0.2.1.exe) · [Report a Bug](https://github.com/ganeshkrishnareddy/ownora/issues) · [⭐ Star this Repo](https://github.com/ganeshkrishnareddy/ownora)
+[Website](https://ownora.online) · [Download Windows (.exe)](https://github.com/ganeshkrishnareddy/ownora/releases/download/v0.2.2/Ownora.Setup.0.2.2.exe) · [Report a Bug](https://github.com/ganeshkrishnareddy/ownora/issues) · [⭐ Star this Repo](https://github.com/ganeshkrishnareddy/ownora)
 
 <br />
 
@@ -75,7 +75,7 @@ Most AI interview assistants charge **$25–$80/month** or credit packs and uplo
 ## Quick Start
 
 ### Option 1 — Windows Installer
-Download `Ownora.Setup.0.2.1.exe` from [ownora.online](https://ownora.online/#install) or [GitHub Releases v0.2.1](https://github.com/ganeshkrishnareddy/ownora/releases/tag/v0.2.1). and run it. *(Currently unsigned, so Windows SmartScreen may show a warning on first launch.)*
+Download `Ownora.Setup.0.2.2.exe` from [ownora.online](https://ownora.online/#install) or [GitHub Releases v0.2.2](https://github.com/ganeshkrishnareddy/ownora/releases/tag/v0.2.2). and run it. *(Currently unsigned, so Windows SmartScreen may show a warning on first launch.)*
 
 ### Option 2 — Run from Source (Windows, macOS, Linux)
 
