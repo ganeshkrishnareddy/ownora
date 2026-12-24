@@ -25,7 +25,7 @@ import { analyzeAts } from './src/core/ats.mjs';
 import { buildMessages } from './src/core/prompt.mjs';
 import { loadJson, saveJson } from './src/core/store.mjs';
 import { normalizeSttUrl, sttEndpoint } from './src/core/stt.mjs';
-import { createServices, findOllamaExe } from './src/core/services.mjs';
+import { createServices, findOllamaExe, findSttExe } from './src/core/services.mjs';
 import { detectHardware, recommendModel, ollamaInstallCommand, pullOllamaModel } from './src/core/setup.mjs';
 import { getFillers } from './src/core/fillers.mjs';
 import { extractResumeText } from './src/core/resume-import.mjs';
@@ -64,6 +64,7 @@ const DEFAULT_SETTINGS = {
   alwaysOnTop: true,
   opacity: 1,
   starBannerDismissed: false,
+  firstRunSetupDone: false,
   clickThrough: false,
   miniHud: false,
   hotkey: DEFAULT_HOTKEYS.answer,
@@ -809,6 +810,8 @@ function registerIpc() {
       'https://github.com/ganeshkrishnareddy/ownora',
       'https://buymeacoffee.com/pganeshkrik',
       'https://ownora.online',
+      'https://ollama.com/download',
+      'https://www.python.org/downloads',
     ];
     if (typeof url === 'string' && allowed.some((prefix) => url === prefix || url.startsWith(`${prefix}/`))) {
       await shell.openExternal(url);
@@ -874,16 +877,88 @@ function registerIpc() {
       }
     }
     const install = ollamaInstallCommand(process.platform);
+    const sttExe = findSttExe();
+    const sttInstalled = Boolean(sttExe);
+    const sttTarget = s.sttUrl ? normalizeSttUrl(s.sttUrl) : 'http://127.0.0.1:8000/v1';
+    let sttReachable = false;
+    try {
+      const origin = new URL(sttTarget).origin;
+      const sr = await fetch(`${origin}/health`, { signal: AbortSignal.timeout(1500) });
+      sttReachable = sr.ok;
+    } catch {
+      sttReachable = false;
+    }
     return {
       ...hw,
       ...(rec ? { recommendedModel: rec.model, reason: rec.reason, candidates: rec.candidates } : {}),
       ollamaInstalled,
       ollamaExe,
       ollamaReachable,
+      sttInstalled,
+      sttExe,
+      sttReachable,
       models,
       install,
       baseUrl: base,
     };
+  });
+
+  ipcMain.handle('setup:installWhisper', async (event) => {
+    const sender = event.sender;
+    const emit = (payload) => {
+      if (!sender.isDestroyed()) sender.send('setup:whisperProgress', payload);
+    };
+    const existing = findSttExe();
+    if (existing) {
+      const next = { ...currentSettings(), sttUrl: currentSettings().sttUrl || 'http://127.0.0.1:8000/v1' };
+      saveJson(settingsFile(), next);
+      services.ensureStt(sttEndpoint(next.sttUrl)).catch(() => {});
+      emit({ status: 'Whisper is already installed.', done: true, ok: true });
+      return { ok: true, alreadyInstalled: true, sttUrl: next.sttUrl };
+    }
+
+    const candidates = process.platform === 'win32'
+      ? [['python', ['-m', 'pip', 'install', 'faster-whisper-server', 'av<19']], ['py', ['-3', '-m', 'pip', 'install', 'faster-whisper-server', 'av<19']]]
+      : [['python3', ['-m', 'pip', 'install', 'faster-whisper-server', 'av<19']], ['python', ['-m', 'pip', 'install', 'faster-whisper-server', 'av<19']]];
+
+    emit({ status: 'Installing Whisper speech-to-text (faster-whisper-server)...', done: false });
+    for (const [cmd, args] of candidates) {
+      const res = await new Promise((resolve) => {
+        let out = '';
+        let spawned = false;
+        try {
+          const child = spawn(cmd, args, { windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'] });
+          child.once('spawn', () => { spawned = true; });
+          child.stdout?.on('data', (d) => {
+            const line = d.toString().trim().split(/\r?\n/).pop();
+            if (line) emit({ status: line.slice(0, 120), done: false });
+          });
+          child.stderr?.on('data', (d) => {
+            const line = d.toString().trim().split(/\r?\n/).pop();
+            if (line) out = line.slice(0, 180);
+          });
+          child.once('error', () => resolve({ ok: false, missing: true }));
+          child.once('close', (code) => resolve({ ok: code === 0, code, detail: out }));
+        } catch {
+          resolve({ ok: false, missing: !spawned });
+        }
+      });
+      if (res.missing) continue;
+      if (res.ok) {
+        const next = { ...currentSettings(), sttUrl: 'http://127.0.0.1:8000/v1', sttModel: currentSettings().sttModel || 'whisper-1' };
+        saveJson(settingsFile(), next);
+        services.ensureStt(sttEndpoint(next.sttUrl)).catch(() => {});
+        emit({ status: 'Whisper installed and configured.', done: true, ok: true });
+        return { ok: true, sttUrl: next.sttUrl };
+      }
+      const msg = `Whisper install failed (exit ${res.code}). ${res.detail || ''}`.trim();
+      emit({ status: msg, done: true, ok: false, error: msg });
+      return { ok: false, error: msg };
+    }
+
+    const msg = 'Python 3 is required for local Whisper speech-to-text. Install Python 3 from python.org/downloads, then click Install Whisper again.';
+    emit({ status: msg, done: true, ok: false, error: msg, needsPython: true });
+    return { ok: false, needsPython: true, error: msg };
   });
 
   ipcMain.handle('setup:installOllama', async () => {

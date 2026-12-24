@@ -1627,6 +1627,7 @@ const setupUi = {
   btnDetect: $('btnDetectHw'),
   hwInfo: $('setupHwInfo'),
   btnInstall: $('btnInstallOllama'),
+  btnInstallWhisper: $('btnInstallWhisper'),
   modelSelect: $('setupModelSelect'),
   btnPull: $('btnPullModel'),
   btnAbort: $('btnAbortPull'),
@@ -1659,7 +1660,8 @@ setupUi.btnDetect?.addEventListener('click', async () => {
     const lines = [
       `RAM: ${info.ramGB ?? '?'} GB · CPU: ${info.cpuCount ?? '?'} cores (${info.cpuModel || 'unknown'})`,
       `GPU: ${info.gpuName || (info.hasGpu ? 'Detected' : 'None / integrated')}`,
-      `Ollama: ${info.ollamaReachable ? 'Running' : 'Not reachable'}${modelList.length ? ` (${modelList.join(', ')})` : ''}`,
+      `Ollama: ${info.ollamaReachable ? 'Running' : (info.ollamaInstalled ? 'Installed (starting...)' : 'Not installed')}${modelList.length ? ` (${modelList.join(', ')})` : ''}`,
+      `Whisper (voice): ${info.sttReachable ? 'Running' : (info.sttInstalled ? 'Installed (auto-starts)' : 'Not installed')}`,
       `Recommended: ${info.recommendedModel || 'qwen3.5:4b'}${info.reason ? ` — ${info.reason}` : ''}`,
     ];
     setupUi.hwInfo.textContent = lines.join('\n');
@@ -1678,19 +1680,57 @@ setupUi.btnDetect?.addEventListener('click', async () => {
     }
 
     if (info.ollamaReachable === false) {
-      showSetupBanner('Ollama is not running yet. Click Setup to install Ollama and pull a recommended model.');
+      showSetupBanner('Ollama is not ready yet. Open Settings → Model setup wizard to install Ollama & Whisper.');
       setupUi.status.textContent = info.install?.command ? `Install tip: ${info.install.command}` : 'Ollama not running. Click "Install Ollama".';
     } else if (!modelList.length) {
       showSetupBanner(`No local models installed yet. Pull ${info.recommendedModel || 'qwen3.5:4b'} in Settings.`);
       setupUi.status.textContent = 'Ready to pull your recommended model.';
+    } else if (!info.sttInstalled) {
+      showSetupBanner('Whisper voice engine is missing. Click Setup to install Whisper for mic & call audio.');
+      setupUi.status.textContent = 'Ollama ready. Click "Install Whisper (voice)" to enable mic & call audio.';
     } else {
       hideSetupBanner();
-      setupUi.status.textContent = 'Hardware detected.';
+      setupUi.status.textContent = 'All set — Ollama, model, and Whisper are ready.';
     }
   } catch (err) {
     setupUi.status.textContent = 'Detection error: ' + (err.message || err);
   }
 });
+
+setupUi.btnInstallWhisper?.addEventListener('click', async () => {
+  if (typeof window.ownora.installWhisper !== 'function') {
+    setupUi.status.textContent = 'Whisper installer is not available in this build.';
+    return;
+  }
+  setupUi.btnInstallWhisper.disabled = true;
+  setupUi.status.textContent = 'Checking / installing Whisper (faster-whisper-server)...';
+  try {
+    const res = await window.ownora.installWhisper();
+    if (res?.ok) {
+      const nextUrl = res.sttUrl || 'http://127.0.0.1:8000/v1';
+      state.settings.sttUrl = nextUrl;
+      if (setUi.sttUrl) setUi.sttUrl.value = nextUrl;
+      setupUi.status.textContent = res.alreadyInstalled
+        ? 'Whisper is already installed and configured.'
+        : 'Whisper installed and configured at ' + nextUrl;
+    } else {
+      setupUi.status.textContent = res?.error || 'Whisper install failed.';
+      if (res?.needsPython) {
+        window.ownora.openExternal?.('https://www.python.org/downloads').catch(() => {});
+      }
+    }
+  } catch (err) {
+    setupUi.status.textContent = 'Whisper install error: ' + (err.message || err);
+  } finally {
+    setupUi.btnInstallWhisper.disabled = false;
+  }
+});
+
+if (typeof window.ownora.onWhisperProgress === 'function') {
+  window.ownora.onWhisperProgress((p) => {
+    if (p?.status && setupUi.status) setupUi.status.textContent = p.status;
+  });
+}
 
 setupUi.btnInstall?.addEventListener('click', async () => {
   if (typeof window.ownora.installOllama !== 'function') {
@@ -2022,6 +2062,20 @@ async function init() {
     starBanner?.classList.add('hidden');
     state.settings = await window.ownora.saveSettings({ starBannerDismissed: true });
   });
+
+  // Auto-check local Ollama + Whisper in background without crashing or blocking startup.
+  if (typeof window.ownora.detectSetup === 'function') {
+    window.ownora.detectSetup().then((info) => {
+      const hasModels = Array.isArray(info?.models) && info.models.length > 0;
+      if (!info?.ollamaInstalled) {
+        showSetupBanner('Ollama is not installed yet. Click Setup to install Ollama & Whisper automatically.');
+      } else if (!hasModels) {
+        showSetupBanner(`No local AI model yet. Click Setup to pull ${info.recommendedModel || 'qwen3.5:4b'}.`);
+      } else if (!info?.sttInstalled) {
+        showSetupBanner('Whisper voice engine is not installed yet. Click Setup to enable mic & call audio.');
+      }
+    }).catch(() => {});
+  }
 
   resumeUi.resume.value = state.profile.resume || '';
   resumeUi.jd.value = state.profile.jd || '';
