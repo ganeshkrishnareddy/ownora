@@ -63,6 +63,7 @@ const DEFAULT_SETTINGS = {
   hideFromTaskbar: true,
   alwaysOnTop: true,
   opacity: 1,
+  starBannerDismissed: false,
   clickThrough: false,
   miniHud: false,
   hotkey: DEFAULT_HOTKEYS.answer,
@@ -801,6 +802,19 @@ function registerIpc() {
   ipcMain.handle('window:quit', () => {
     app.quit();
     return true;
+  });
+
+  ipcMain.handle('app:openExternal', async (_e, url) => {
+    const allowed = [
+      'https://github.com/ganeshkrishnareddy/ownora',
+      'https://buymeacoffee.com/pganeshkrik',
+      'https://ownora.online',
+    ];
+    if (typeof url === 'string' && allowed.some((prefix) => url === prefix || url.startsWith(`${prefix}/`))) {
+      await shell.openExternal(url);
+      return { ok: true };
+    }
+    return { ok: false, error: 'Blocked external URL.' };
   });
 
   ipcMain.handle('settings:save', (_e, partial) => {

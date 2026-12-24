@@ -28,6 +28,7 @@ contextBridge.exposeInMainWorld('ownora', {
   hideToTray: () => invoke('window:hide'),
   showWindow: () => invoke('window:show'),
   quitApp: () => invoke('window:quit'),
+  openExternal: (url) => invoke('app:openExternal', url),
   onWindowStatus: (cb) => ipcRenderer.on('window:status', (_e, s) => cb(s)),
   saveProfile: (profile) => invoke('profile:save', profile),
   listModels: (partial) => invoke('models:list', partial),

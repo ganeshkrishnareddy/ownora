@@ -49,6 +49,16 @@
 
   <main>
     <section id="tab-coach" class="tab active">
+      <div id="starBanner" class="card starBanner hidden">
+        <div class="row between wrap">
+          <span class="starText">Enjoying free, local Ownora? A quick star helps others find it.</span>
+          <div class="row">
+            <button id="btnStarRepo" class="ghost small starBtn" type="button">⭐ Star on GitHub</button>
+            <button id="btnCoffeeApp" class="ghost small" type="button">☕ Coffee</button>
+            <button id="btnDismissStar" class="ghost small" type="button" aria-label="Dismiss">&times;</button>
+          </div>
+        </div>
+      </div>
       <div id="setupBanner" class="setupBanner hidden" role="status">
         <span id="setupBannerText">No local model server detected. Use the Setup Wizard to install and pull a model in one click.</span>
         <div class="row nowrap">
@@ -314,6 +324,11 @@
         <span class="label">Privacy and shortcut</span>
         <p id="privacySummary" class="hint">Everything stays on this computer. No account, no sign in, no ads, no tracking. Screen-share protection hides this window from capture apps on Windows 10 (2004+)/11 and macOS. Use Ctrl+Shift+A to answer or Ctrl+Shift+H to show/hide from the tray.</p>
         <p class="hint">Data folder: <span id="dataDir"></span></p>
+        <div class="row wrap">
+          <button id="btnSettingsStar" class="ghost small" type="button">⭐ Star on GitHub</button>
+          <button id="btnSettingsCoffee" class="ghost small" type="button">☕ Buy me a coffee</button>
+          <button id="btnSettingsSite" class="ghost small" type="button">Website</button>
+        </div>
       </div>
     </section>
   </main>

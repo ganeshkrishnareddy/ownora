@@ -2004,8 +2004,24 @@ async function init() {
   setUi.maxTokens.value = state.settings.maxTokens || 350;
   setUi.temp.value = state.settings.temperature ?? 0.4;
   ui.sensitivity.value = state.settings.sensitivity || 'normal';
-  setUi.dataDir.textContent = state.dataDir;
+  if (setUi.dataDir) setUi.dataDir.textContent = state.dataDir;
   setUi.baseUrl.placeholder = baseUrlPlaceholder();
+
+  // Gentle dismissible GitHub star banner on first open.
+  const starBanner = $('starBanner');
+  if (starBanner && state.settings.starBannerDismissed !== true) {
+    starBanner.classList.remove('hidden');
+  }
+  const openExt = (url) => window.ownora.openExternal?.(url).catch(() => {});
+  $('btnStarRepo')?.addEventListener('click', () => openExt('https://github.com/ganeshkrishnareddy/ownora'));
+  $('btnCoffeeApp')?.addEventListener('click', () => openExt('https://buymeacoffee.com/pganeshkrik'));
+  $('btnSettingsStar')?.addEventListener('click', () => openExt('https://github.com/ganeshkrishnareddy/ownora'));
+  $('btnSettingsCoffee')?.addEventListener('click', () => openExt('https://buymeacoffee.com/pganeshkrik'));
+  $('btnSettingsSite')?.addEventListener('click', () => openExt('https://ownora.online'));
+  $('btnDismissStar')?.addEventListener('click', async () => {
+    starBanner?.classList.add('hidden');
+    state.settings = await window.ownora.saveSettings({ starBannerDismissed: true });
+  });
 
   resumeUi.resume.value = state.profile.resume || '';
   resumeUi.jd.value = state.profile.jd || '';
