@@ -1402,6 +1402,7 @@ mockUi.btnFollowUp?.addEventListener('click', async () => {
 });
 
 mockUi.btnSend.addEventListener('click', async () => {
+  cancelMockRecording();
   const answer = mockUi.answer.value.trim();
   if (!answer || mock.busy || !mock.active) return;
   mock.busy = true;
@@ -1448,6 +1449,7 @@ mockUi.btnSend.addEventListener('click', async () => {
 });
 
 mockUi.btnEnd.addEventListener('click', async () => {
+  cancelMockRecording();
   if (!mock.active) return;
   mock.active = false;
   mock.busy = false;
@@ -2019,6 +2021,21 @@ setUi.btnList.addEventListener('click', async () => {
 let mockRecorder = null;
 let mockRecStream = null;
 let mockRecChunks = [];
+
+function cancelMockRecording() {
+  if (mockRecorder) {
+    try { mockRecorder.onstop = null; } catch { /* ignore */ }
+    try { if (mockRecorder.state !== 'inactive') mockRecorder.stop(); } catch { /* ignore */ }
+    mockRecorder = null;
+  }
+  if (mockRecStream) {
+    try { mockRecStream.getTracks().forEach((t) => t.stop()); } catch { /* ignore */ }
+    mockRecStream = null;
+  }
+  mockRecChunks = [];
+  if (mockUi.btnMic) mockUi.btnMic.textContent = 'Speak answer';
+  syncMockMicDisabled();
+}
 
 function syncMockMicDisabled() {
   if (!mockUi.btnMic) return;
