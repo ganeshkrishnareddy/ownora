@@ -4,8 +4,8 @@
 
 const COFFEE_URL = 'https://buymeacoffee.com/pganeshkrik';
 const GITHUB_URL = 'https://github.com/ganeshkrishnareddy/ownora';
-const WIN_EXE = 'assets/Ownora-Setup-0.1.0.exe';
-const SRC_ZIP = 'assets/ownora-0.1.0-source.zip';
+const WIN_EXE = 'https://github.com/ganeshkrishnareddy/ownora/releases/download/v0.1.0/Ownora-Setup-0.1.0.exe';
+const SRC_ZIP = 'https://github.com/ganeshkrishnareddy/ownora/releases/download/v0.1.0/ownora-0.1.0-source.zip';
 
 const KB = [
   {
