@@ -6,7 +6,7 @@
 
 **Your private, local-first AI interview helper — zero cloud, zero subscriptions, zero ads.**
 
-Built in India for global candidates. Runs 100% on your own computer with Ollama or any OpenAI-compatible local server.
+Built in India for global candidates. Your resume stays on your PC — powered by Ollama or any OpenAI-compatible local server.
 
 [![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-0f5a43?style=flat-square)](#cross-platform-support)
 [![Price](https://img.shields.io/badge/price-Free%20%240%20Forever-136a4f?style=flat-square)](#why-ownora)
@@ -14,7 +14,7 @@ Built in India for global candidates. Runs 100% on your own computer with Ollama
 [![Website](https://img.shields.io/badge/website-ownora.online-0f5a43?style=flat-square)](https://ownora.online)
 [![Support](https://img.shields.io/badge/Buy%20me%20a%20coffee-Support-ffdd00?style=flat-square&logo=buymeacoffee&logoColor=17201a)](https://buymeacoffee.com/pganeshkrik)
 
-[Website](https://ownora.online) · [Download Windows (.exe)](https://ownora.online/assets/Ownora-Setup-0.1.0.exe) · [Report a Bug](https://github.com/ganeshkrishnareddy/ownora/issues) · [⭐ Star this Repo](https://github.com/ganeshkrishnareddy/ownora)
+[Website](https://ownora.online) · [Download Windows (.exe)](https://github.com/ganeshkrishnareddy/ownora/releases/download/v0.2.0/Ownora.Setup.0.2.0.exe) · [Report a Bug](https://github.com/ganeshkrishnareddy/ownora/issues) · [⭐ Star this Repo](https://github.com/ganeshkrishnareddy/ownora)
 
 <br />
 

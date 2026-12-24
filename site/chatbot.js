@@ -1,5 +1,5 @@
 // Preloaded, zero-cloud interactive Ownora Helper chatbot.
-// Runs 100% locally in the visitor's browser with direct download, model sizing,
+// Local-first helper in the visitor's browser (your resume stays on your PC) with direct download, model sizing,
 // FAQ answers, Contact navigation, and Buy Me a Coffee support.
 
 const COFFEE_URL = 'https://buymeacoffee.com/pganeshkrik';
