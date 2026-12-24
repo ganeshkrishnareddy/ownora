@@ -329,10 +329,26 @@
           <button id="btnSettingsStar" class="ghost small" type="button">⭐ Star on GitHub</button>
           <button id="btnSettingsCoffee" class="ghost small" type="button">☕ Buy me a coffee</button>
           <button id="btnSettingsSite" class="ghost small" type="button">Website</button>
+          <button id="btnReplayTour" class="ghost small" type="button">Guided tour</button>
         </div>
       </div>
     </section>
   </main>
+
+  <div id="tourOverlay" class="tourOverlay hidden" role="dialog" aria-modal="true" aria-labelledby="tourTitle">
+    <div class="tourCard">
+      <div class="row between">
+        <span id="tourStepTag" class="label">Step 1 of 5</span>
+        <button id="btnTourSkip" class="ghost small" type="button">Skip</button>
+      </div>
+      <b id="tourTitle" class="tourTitle">Welcome to Ownora</b>
+      <p id="tourBody" class="hint"></p>
+      <div class="row between">
+        <button id="btnTourBack" class="ghost small" type="button">Back</button>
+        <button id="btnTourNext" class="primary small" type="button">Next</button>
+      </div>
+    </div>
+  </div>
 
   <script type="module" src="app.js"></script>
 </body>

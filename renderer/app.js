@@ -2063,6 +2063,52 @@ async function init() {
     state.settings = await window.ownora.saveSettings({ starBannerDismissed: true });
   });
 
+  // 5-step interactive Guided Tour (shown once on first launch, replayable from Settings).
+  const TOUR_STEPS = [
+    { tab: 'coach', title: '1. Coach & instant openers', body: 'Type, record your mic, or listen to call audio. Quick opening lines appear in under 200 ms while your local model streams a resume-backed answer. Use Capture code for coding screenshots.' },
+    { tab: 'resume', title: '2. Resume import & ATS check', body: 'Import PDF, DOCX, TXT, or MD resumes directly on your disk. Paste a job description to get an instant 0–100 ATS score and missing keywords with no model required.' },
+    { tab: 'mock', title: '3. Mock interview v2', body: 'Practise behavioural, technical, coding, case, or HR rounds with a live timer, spoken questions, Structure / Clarity / Impact rubric bars, and follow-up probing questions.' },
+    { tab: 'history', title: '4. Local history & export', body: 'Every saved live answer and scored mock session stays on this computer. Export one session or your full history as Markdown or CSV anytime.' },
+    { tab: 'settings', title: '5. One-click setup & privacy', body: 'Click Detect my hardware to install Ollama, pull the best model for your RAM, and install Whisper voice input. Customize hotkeys, Mini-HUD, click-through, and Share-hide here.' },
+  ];
+  const tourOverlay = $('tourOverlay');
+  const tourStepTag = $('tourStepTag');
+  const tourTitle = $('tourTitle');
+  const tourBody = $('tourBody');
+  const btnTourBack = $('btnTourBack');
+  const btnTourNext = $('btnTourNext');
+  let tourIdx = 0;
+
+  function renderTourStep(i) {
+    tourIdx = Math.max(0, Math.min(TOUR_STEPS.length - 1, i));
+    const step = TOUR_STEPS[tourIdx];
+    document.querySelector(`#tabs button[data-tab="${step.tab}"]`)?.click();
+    if (tourStepTag) tourStepTag.textContent = `Step ${tourIdx + 1} of ${TOUR_STEPS.length}`;
+    if (tourTitle) tourTitle.textContent = step.title;
+    if (tourBody) tourBody.textContent = step.body;
+    if (btnTourBack) btnTourBack.disabled = tourIdx === 0;
+    if (btnTourNext) btnTourNext.textContent = tourIdx === TOUR_STEPS.length - 1 ? 'Done' : 'Next';
+  }
+  async function closeTour() {
+    tourOverlay?.classList.add('hidden');
+    state.settings = await window.ownora.saveSettings({ tourDone: true });
+    document.querySelector('#tabs button[data-tab="coach"]')?.click();
+  }
+  $('btnTourSkip')?.addEventListener('click', closeTour);
+  btnTourBack?.addEventListener('click', () => renderTourStep(tourIdx - 1));
+  btnTourNext?.addEventListener('click', () => {
+    if (tourIdx >= TOUR_STEPS.length - 1) closeTour();
+    else renderTourStep(tourIdx + 1);
+  });
+  $('btnReplayTour')?.addEventListener('click', () => {
+    tourOverlay?.classList.remove('hidden');
+    renderTourStep(0);
+  });
+  if (tourOverlay && state.settings.tourDone !== true) {
+    tourOverlay.classList.remove('hidden');
+    renderTourStep(0);
+  }
+
   // Auto-check local Ollama + Whisper in background without crashing or blocking startup.
   if (typeof window.ownora.detectSetup === 'function') {
     window.ownora.detectSetup().then((info) => {

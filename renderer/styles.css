@@ -270,6 +270,30 @@ button:disabled { opacity: 0.45; cursor: default; }
 .starText { font-size: 12px; color: var(--text); }
 .starBtn { border-color: #1d6b52; color: #9be8c4; }
 
+.tourOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  align-items: end;
+  justify-items: center;
+  padding: 14px;
+  background: rgba(8, 10, 14, 0.55);
+}
+.tourCard {
+  width: 100%;
+  max-width: 440px;
+  background: var(--panel);
+  border: 1px solid #1d6b52;
+  border-radius: 12px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: 0 20px 44px -18px rgba(0, 0, 0, 0.7);
+}
+.tourTitle { font-size: 15px; color: var(--text); }
+
 .answerHead { row-gap: 2px; column-gap: 10px; }
 .answerHead .label { flex: 0 0 auto; white-space: nowrap; }
 .answerMeta { min-width: 0; overflow-wrap: anywhere; }

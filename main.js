@@ -65,6 +65,7 @@ const DEFAULT_SETTINGS = {
   opacity: 1,
   starBannerDismissed: false,
   firstRunSetupDone: false,
+  tourDone: false,
   clickThrough: false,
   miniHud: false,
   hotkey: DEFAULT_HOTKEYS.answer,
