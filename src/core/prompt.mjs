@@ -64,7 +64,7 @@ function buildContinueMessages({ resume, jobDescription, transcript, previousAns
   ];
 }
 
-function buildMockQuestionMessages({ resume, role, asked }) {
+function buildMockQuestionMessages({ resume, jobDescription, role, asked }) {
   const label = ROLE_LABELS[role] || ROLE_LABELS.behavioural;
   const askedList = (asked || []).map((q, i) => `${i + 1}. ${q}`).join('\n') || '(none)';
   return [
@@ -73,18 +73,18 @@ function buildMockQuestionMessages({ resume, role, asked }) {
       content:
         `You are a friendly but realistic interviewer running a ${label} mock interview. ` +
         'Ask exactly one question at a time. Output only the question, one or two short sentences. ' +
-        'No numbering, no intro, no extra text. Use the candidate resume when it is available. Never repeat an earlier question.',
+        'No numbering, no intro, no extra text. Use both the candidate resume and the target job description when available. Never repeat an earlier question.',
     },
     {
       role: 'user',
       content:
-        `RESUME:\n${trim(resume, 3000) || '(not provided)'}\n\n` +
+        `${contextBlock(resume, jobDescription, 2400, 1000)}\n\n` +
         `INTERVIEW TYPE: ${label}\n\nALREADY ASKED:\n${askedList}\n\nAsk the next question.`,
     },
   ];
 }
 
-function buildMockFeedbackMessages({ role, question, answer }) {
+function buildMockFeedbackMessages({ resume, jobDescription, role, question, answer }) {
   const label = ROLE_LABELS[role] || ROLE_LABELS.behavioural;
   return [
     {
@@ -97,12 +97,14 @@ function buildMockFeedbackMessages({ role, question, answer }) {
         'Impact: X/10\n' +
         'Good: one or two sentences on what worked\n' +
         'Fix: one or two sentences on what to improve\n' +
-        'Model answer: a short stronger answer in one or two sentences\n' +
+        'Model answer: a short stronger answer in one or two sentences. Use ONLY facts from the candidate resume. Never invent numbers, employers, dates, or projects.\n' +
         'Follow-up: <one short probing question>',
     },
     {
       role: 'user',
-      content: `INTERVIEW TYPE: ${label}\nQUESTION: ${question}\nCANDIDATE ANSWER: ${answer}\n\nGive the feedback in the exact labeled format.`,
+      content:
+        `${contextBlock(resume, jobDescription, 2200, 800)}\n\n` +
+        `INTERVIEW TYPE: ${label}\nQUESTION: ${question}\nCANDIDATE ANSWER: ${answer}\n\nGive the feedback in the exact labeled format.`,
     },
   ];
 }
@@ -228,9 +230,9 @@ export function buildMessages(task, params, profile) {
         previousAnswer: params.previousAnswer,
       });
     case 'mock_question':
-      return buildMockQuestionMessages({ resume, role: params.role, asked: params.asked });
+      return buildMockQuestionMessages({ resume, jobDescription, role: params.role, asked: params.asked });
     case 'mock_feedback':
-      return buildMockFeedbackMessages({ role: params.role, question: params.question, answer: params.answer });
+      return buildMockFeedbackMessages({ resume, jobDescription, role: params.role, question: params.question, answer: params.answer });
     case 'mock_followup':
       return buildMockFollowupMessages({ role: params.role, question: params.question, answer: params.answer });
     case 'cover_letter':
