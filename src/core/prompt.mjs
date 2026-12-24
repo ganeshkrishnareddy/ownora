@@ -13,11 +13,11 @@ function trim(text, max) {
   return s.length > max ? `${s.slice(0, max)}\n...[trimmed]` : s;
 }
 
-function contextBlock(resume, jobDescription) {
+function contextBlock(resume, jobDescription, resumeMax = 2800, jdMax = 1000) {
   const parts = [];
-  parts.push(`CANDIDATE RESUME:\n${trim(resume, 6000) || '(not provided)'}`);
+  parts.push(`CANDIDATE RESUME:\n${trim(resume, resumeMax) || '(not provided)'}`);
   if (jobDescription && String(jobDescription).trim()) {
-    parts.push(`TARGET JOB DESCRIPTION:\n${trim(jobDescription, 2500)}`);
+    parts.push(`TARGET JOB DESCRIPTION:\n${trim(jobDescription, jdMax)}`);
   }
   return parts.join('\n\n');
 }
@@ -32,10 +32,14 @@ const COACH_SYSTEM =
   'Output only the answer text. No headings like "Answer:", no notes, no comments.';
 
 function questionPrompt(resume, jobDescription, transcript) {
+  const fullTranscript = String(transcript || '').trim();
+  const latestTranscript = fullTranscript.length > 450
+    ? `...${fullTranscript.slice(-450)}`
+    : (fullTranscript || '(no transcript)');
   return (
-    `${contextBlock(resume, jobDescription)}\n\n` +
-    `TRANSCRIPT SO FAR (the last question is what you must answer):\n${trim(transcript, 2000) || '(no transcript)'}\n\n` +
-    'Write the candidate\'s answer to the last question.'
+    `${contextBlock(resume, jobDescription, 1800, 600)}\n\n` +
+    `LATEST QUESTION:\n${latestTranscript}\n\n` +
+    'Write the candidate\'s answer to the latest question.'
   );
 }
 

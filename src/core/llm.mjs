@@ -60,7 +60,7 @@ export async function streamChat({
   const base = normalizeBase(provider, baseUrl);
   const url = isOllama ? `${base}/api/chat` : `${base}/chat/completions`;
   const body = isOllama
-    ? { model, messages, stream: true, options: { temperature, num_predict: maxTokens } }
+    ? { model, messages, stream: true, keep_alive: '30m', options: { temperature, num_predict: maxTokens, num_ctx: 2048 } }
     : { model, messages, stream: true, temperature, max_tokens: maxTokens };
   // Reasoning models are slow. Turn thinking off unless the user asked for it.
   if (isOllama && think === false) body.think = false;

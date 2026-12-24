@@ -283,8 +283,10 @@
           <button id="btnInstallOllama" class="ghost" type="button">Install Ollama</button>
           <button id="btnInstallWhisper" class="ghost" type="button">Install Whisper (voice)</button>
           <select id="setupModelSelect" class="compact">
+            <option value="llama3.2:1b">llama3.2:1b (fastest CPU)</option>
+            <option value="qwen2.5:1.5b" selected>qwen2.5:1.5b (ultra-fast CPU — default)</option>
             <option value="gemma4:e2b">gemma4:e2b (lightweight)</option>
-            <option value="qwen3.5:4b" selected>qwen3.5:4b (balanced)</option>
+            <option value="qwen3.5:4b">qwen3.5:4b (balanced)</option>
             <option value="qwen3.5:9b">qwen3.5:9b (best quality)</option>
           </select>
           <button id="btnPullModel" class="primary" type="button">Pull model</button>

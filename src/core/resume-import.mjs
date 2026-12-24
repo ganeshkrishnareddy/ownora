@@ -118,6 +118,8 @@ function extractDocx(buf) {
     throw new Error('DOCX file is missing word/document.xml.');
   }
 
+  const streams = [];
+  const cmap = new Map();
   const parts = [];
   // Include headers if present (resumes often put name/contact info in headers).
   const headerNames = [...entries.keys()].filter((k) => /^word\/header\d*\.xml$/.test(k)).sort();
@@ -187,12 +189,86 @@ function decodePdfLiteralString(src, startIdx) {
   return { text: decodePdfBytes(Buffer.from(bytes)), nextIdx: i };
 }
 
-function decodePdfHexString(src, startIdx) {
+function parseToUnicodeCMap(src) {
+  const map = new Map();
+  // beginbfchar / endbfchar: <srcHex> <dstHex>
+  const charBlocks = src.match(/beginbfchar([\s\S]*?)endbfchar/g) || [];
+  for (const block of charBlocks) {
+    const re = /<([0-9a-fA-F]+)>\s*<([0-9a-fA-F]+)>/g;
+    let m;
+    while ((m = re.exec(block)) !== null) {
+      const code = m[1].toUpperCase();
+      const dst = m[2];
+      map.set(code, hexToUnicode(dst));
+    }
+  }
+  // beginbfrange / endbfrange: <start> <end> <dstStart>
+  const rangeBlocks = src.match(/beginbfrange([\s\S]*?)endbfrange/g) || [];
+  for (const block of rangeBlocks) {
+    const re = /<([0-9a-fA-F]+)>\s*<([0-9a-fA-F]+)>\s*<([0-9a-fA-F]+)>/g;
+    let m;
+    while ((m = re.exec(block)) !== null) {
+      const start = parseInt(m[1], 16);
+      const end = parseInt(m[2], 16);
+      const dstStart = parseInt(m[3], 16);
+      const width = m[1].length;
+      if (Number.isFinite(start) && Number.isFinite(end) && Number.isFinite(dstStart) && end >= start && end - start <= 2048) {
+        for (let i = 0; i <= end - start; i++) {
+          const key = (start + i).toString(16).toUpperCase().padStart(width, '0');
+          map.set(key, String.fromCodePoint(dstStart + i));
+        }
+      }
+    }
+  }
+  return map;
+}
+
+function hexToUnicode(hex) {
+  const clean = hex.replace(/\s+/g, '');
+  let out = '';
+  for (let i = 0; i + 3 < clean.length; i += 4) {
+    const cp = parseInt(clean.slice(i, i + 4), 16);
+    if (Number.isFinite(cp) && cp > 0) out += String.fromCharCode(cp);
+  }
+  if (!out && clean.length === 2) {
+    const cp = parseInt(clean, 16);
+    if (Number.isFinite(cp) && cp > 0) out = String.fromCharCode(cp);
+  }
+  return out;
+}
+
+function decodePdfHexString(src, startIdx, cmap) {
   // src[startIdx] === '<'
   const endIdx = src.indexOf('>', startIdx + 1);
   if (endIdx < 0) return { text: '', nextIdx: src.length };
-  let hex = src.slice(startIdx + 1, endIdx).replace(/\s+/g, '');
+  let hex = src.slice(startIdx + 1, endIdx).replace(/\s+/g, '').toUpperCase();
   if (hex.length % 2 === 1) hex += '0';
+  if (cmap && cmap.size > 0) {
+    // Try 4-hex-digit (2-byte CID) mapping first
+    if (hex.length % 4 === 0) {
+      let mapped = '';
+      let hits = 0;
+      for (let i = 0; i < hex.length; i += 4) {
+        const key = hex.slice(i, i + 4);
+        if (cmap.has(key)) {
+          mapped += cmap.get(key);
+          hits++;
+        }
+      }
+      if (hits > 0) return { text: mapped, nextIdx: endIdx + 1 };
+    }
+    // Try 2-hex-digit (1-byte) mapping
+    let mapped = '';
+    let hits = 0;
+    for (let i = 0; i < hex.length; i += 2) {
+      const key = hex.slice(i, i + 2);
+      if (cmap.has(key)) {
+        mapped += cmap.get(key);
+        hits++;
+      }
+    }
+    if (hits > 0) return { text: mapped, nextIdx: endIdx + 1 };
+  }
   const buf = Buffer.from(hex, 'hex');
   return { text: decodePdfBytes(buf), nextIdx: endIdx + 1 };
 }
@@ -211,7 +287,7 @@ function decodePdfBytes(buf) {
   return buf.toString('latin1');
 }
 
-function parsePdfContentStream(content) {
+function parsePdfContentStream(content, cmap) {
   const chunks = [];
   let lastY = null;
   const btRe = /\bBT\b([\s\S]*?)\bET\b/g;
@@ -250,7 +326,7 @@ function parsePdfContentStream(content) {
         continue;
       }
       if (ch === '<' && block[i + 1] !== '<') {
-        const { text, nextIdx } = decodePdfHexString(block, i);
+        const { text, nextIdx } = decodePdfHexString(block, i, cmap);
         stack.push({ type: 'str', value: text });
         i = nextIdx;
         continue;
@@ -267,7 +343,7 @@ function parsePdfContentStream(content) {
             arr.push({ type: 'str', value: text });
             i = nextIdx;
           } else if (c === '<' && block[i + 1] !== '<') {
-            const { text, nextIdx } = decodePdfHexString(block, i);
+            const { text, nextIdx } = decodePdfHexString(block, i, cmap);
             arr.push({ type: 'str', value: text });
             i = nextIdx;
           } else {
@@ -356,6 +432,40 @@ function parsePdfContentStream(content) {
   return chunks.join('');
 }
 
+function decodeAscii85(input) {
+  const str = Buffer.isBuffer(input) ? input.toString('latin1') : String(input || '');
+  const end = str.indexOf('~>');
+  const body = end >= 0 ? str.slice(0, end) : str;
+  const out = [];
+  let group = [];
+  for (let i = 0; i < body.length; i++) {
+    const ch = body[i];
+    if (ch <= ' ') continue;
+    if (ch === 'z' && group.length === 0) {
+      out.push(0, 0, 0, 0);
+      continue;
+    }
+    const code = ch.charCodeAt(0);
+    if (code < 33 || code > 117) continue;
+    group.push(code - 33);
+    if (group.length === 5) {
+      let val = 0;
+      for (let j = 0; j < 5; j++) val = val * 85 + group[j];
+      out.push((val >>> 24) & 0xff, (val >>> 16) & 0xff, (val >>> 8) & 0xff, val & 0xff);
+      group = [];
+    }
+  }
+  if (group.length > 1) {
+    const pad = 5 - group.length;
+    for (let j = 0; j < pad; j++) group.push(84);
+    let val = 0;
+    for (let j = 0; j < 5; j++) val = val * 85 + group[j];
+    const bytes = [(val >>> 24) & 0xff, (val >>> 16) & 0xff, (val >>> 8) & 0xff, val & 0xff];
+    for (let j = 0; j < 4 - pad; j++) out.push(bytes[j]);
+  }
+  return Buffer.from(out);
+}
+
 function inflateStream(slice) {
   try {
     return zlib.inflateSync(slice, { maxOutputLength: MAX_DECOMPRESSED_BYTES });
@@ -390,6 +500,8 @@ function extractPdf(buf) {
     };
   }
 
+  const streams = [];
+  const cmap = new Map();
   const parts = [];
   const streamToken = 'stream';
   const endToken = 'endstream';
@@ -430,25 +542,38 @@ function extractPdf(buf) {
     // Skip image/embedded font binary streams
     if (/\/Subtype\s*\/Image\b/i.test(dict) || /\/Length1\b/.test(dict)) continue;
 
+    const isAscii85 = /\/Filter\s*(?:\[[^\]]*)?\/(?:ASCII85Decode|A85)\b/.test(dict);
     const isFlate = /\/Filter\s*(?:\[[^\]]*)?\/(?:FlateDecode|Fl)\b/.test(dict);
-    const hasOtherFilter = /\/Filter\s*\/(?!FlateDecode\b|Fl\b)/.test(dict);
-    if (hasOtherFilter && !isFlate) continue;
+    const hasOtherFilter = /\/Filter\s*\/(?!FlateDecode\b|Fl\b|ASCII85Decode\b|A85\b)/.test(dict);
+    if (hasOtherFilter && !isFlate && !isAscii85) continue;
 
     let decoded = '';
     const slice = buf.subarray(dataStart, Math.max(dataStart, dataEnd));
     if (!slice.length) continue;
 
     try {
-      const streamBuf = isFlate ? inflateStream(slice) : slice;
+      let streamBuf = isAscii85 ? decodeAscii85(slice) : slice;
+      if (isFlate) streamBuf = inflateStream(streamBuf);
       decoded = streamBuf.toString('latin1');
     } catch {
       continue;
     }
 
-    if (/\bBT\b/.test(decoded) && /\bET\b/.test(decoded)) {
-      const txt = parsePdfContentStream(decoded);
-      if (txt && txt.trim()) parts.push(txt);
+    if (/beginbfchar|beginbfrange/.test(decoded)) {
+      const found = parseToUnicodeCMap(decoded);
+      for (const [k, v] of found) {
+        if (!cmap.has(k)) cmap.set(k, v);
+      }
     }
+
+    if (/\bBT\b/.test(decoded) && /\bET\b/.test(decoded)) {
+      streams.push(decoded);
+    }
+  }
+
+  for (const decoded of streams) {
+    const txt = parsePdfContentStream(decoded, cmap);
+    if (txt && txt.trim()) parts.push(txt);
   }
 
   const text = normalizeText(parts.join('\n\n'));

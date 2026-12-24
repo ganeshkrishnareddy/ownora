@@ -52,7 +52,7 @@ const SNAP_SHORTCUTS = [
 const DEFAULT_SETTINGS = {
   provider: 'ollama',
   baseUrl: 'http://127.0.0.1:11434',
-  model: 'qwen3.5:4b',
+  model: 'qwen2.5:1.5b',
   visionModel: 'qwen2.5vl:3b',
   thinking: false,
   sttUrl: '',
