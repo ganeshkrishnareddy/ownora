@@ -153,6 +153,59 @@
         </div>
       </div>
       <div id="atsResult" class="card grow"></div>
+
+      <div id="careerToolsCard" class="card">
+        <div class="row between wrap">
+          <span class="label">Career tools (local AI)</span>
+          <span class="hint">Uses your resume + JD above</span>
+        </div>
+
+        <label for="careerUrlInput">Career-page job matcher</label>
+        <div class="row wrap">
+          <input id="careerUrlInput" type="url" class="grow" placeholder="https://company.com/careers">
+          <button id="btnMatchJobs" class="primary small" type="button">Match jobs</button>
+        </div>
+        <span id="careerMatchStatus" class="hint"></span>
+        <div id="careerMatchList" class="list hidden"></div>
+
+        <label>One-click outreach &amp; stories</label>
+        <div class="row wrap">
+          <button id="btnCoverLetter" class="ghost small" type="button">Cover letter</button>
+          <button id="btnColdDm" class="ghost small" type="button">LinkedIn DM</button>
+          <button id="btnReferralEmail" class="ghost small" type="button">Referral email</button>
+          <button id="btnStarStories" class="ghost small" type="button">STAR story bank</button>
+        </div>
+
+        <label for="bulletInput">Resume bullet rewriter</label>
+        <textarea id="bulletInput" rows="3" placeholder="Paste weak resume bullets here (one per line)."></textarea>
+        <div class="row wrap">
+          <button id="btnRewriteBullets" class="ghost small" type="button">Rewrite bullets</button>
+        </div>
+
+        <label for="salaryQuestion">Salary &amp; HR negotiation coach</label>
+        <div class="row wrap">
+          <select id="salaryQuestion" class="grow">
+            <option value="What is your expected CTC?">What is your expected CTC?</option>
+            <option value="Why should we hire you?">Why should we hire you?</option>
+            <option value="What is your notice period?">What is your notice period?</option>
+            <option value="Tell me about a gap or low GPA.">Tell me about a gap or low GPA.</option>
+            <option value="Can you negotiate this offer higher?">Can you negotiate this offer higher?</option>
+          </select>
+          <button id="btnSalaryCoach" class="ghost small" type="button">Coach me</button>
+        </div>
+
+        <div id="careerOutputWrap" class="hidden">
+          <div class="row between wrap">
+            <span id="careerOutputLabel" class="label">Output</span>
+            <div class="row nowrap">
+              <button id="btnCareerStop" class="ghost small" type="button" disabled>Stop</button>
+              <button id="btnCareerCopy" class="ghost small" type="button">Copy</button>
+            </div>
+          </div>
+          <div id="careerOutput" class="answer" aria-live="polite"></div>
+          <span id="careerStatus" class="hint"></span>
+        </div>
+      </div>
     </section>
 
     <section id="tab-mock" class="tab">
@@ -262,6 +315,8 @@
         <input id="setSttUrl" type="url" placeholder="http://127.0.0.1:8000/v1">
         <label for="setSttModel">Speech-to-text model name</label>
         <input id="setSttModel" placeholder="whisper-1">
+        <label for="setFirecrawlKey">Firecrawl API key (optional, for JS-rendered career pages)</label>
+        <input id="setFirecrawlKey" type="password" placeholder="fc-... (leave empty for free local HTML fetch)">
         <label class="check"><input type="checkbox" id="setThinking"> Thinking mode (slower, for reasoning models)</label>
         <label class="check"><input type="checkbox" id="setContentProtection"> Hide window from screen sharing and capture (Windows &amp; macOS)</label>
         <span id="contentProtectionNote" class="hint"></span>

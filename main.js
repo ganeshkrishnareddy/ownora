@@ -31,6 +31,7 @@ import { getFillers } from './src/core/fillers.mjs';
 import { extractResumeText } from './src/core/resume-import.mjs';
 import { streamVisionChat, buildVisionPrompt } from './src/core/vision.mjs';
 import { formatSessionsMarkdown, formatSessionsCsv } from './src/core/mock-v2.mjs';
+import { matchCareerPage } from './src/core/career-match.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DEFAULT_HOTKEYS = {
@@ -56,6 +57,7 @@ const DEFAULT_SETTINGS = {
   thinking: false,
   sttUrl: '',
   sttModel: 'whisper-1',
+  firecrawlKey: '',
   maxTokens: 350,
   temperature: 0.4,
   sensitivity: 'normal',
@@ -1240,6 +1242,17 @@ function registerIpc() {
       throw new Error('The speech-to-text server did not send a valid answer. Check the URL in Settings.');
     }
     return { text: String(json.text || '').trim() };
+  });
+
+  ipcMain.handle('career:match', async (_e, payload) => {
+    const s = currentSettings();
+    const profile = loadJson(profileFile(), { resume: '', jd: '' });
+    const url = String(payload?.url || '').trim();
+    const resume = payload?.resume !== undefined ? String(payload.resume || '') : String(profile.resume || '');
+    const firecrawlKey = payload?.firecrawlKey !== undefined
+      ? String(payload.firecrawlKey || '').trim()
+      : String(s.firecrawlKey || '').trim();
+    return matchCareerPage({ url, resume, firecrawlKey });
   });
 
   ipcMain.handle('sessions:list', () => loadJson(sessionsFile(), []));

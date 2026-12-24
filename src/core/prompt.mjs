@@ -120,6 +120,96 @@ function buildMockFollowupMessages({ role, question, answer }) {
   ];
 }
 
+function buildCoverLetterMessages({ resume, jobDescription }) {
+  return [
+    {
+      role: 'system',
+      content:
+        'You are an expert career writer. Write a crisp, tailored cover letter (180–240 words) from the candidate\'s resume and the target job description. ' +
+        'Use only facts from the resume. Do not invent employers, metrics, or skills. ' +
+        'Output only the letter body with greeting and sign-off placeholder [Your Name].',
+    },
+    {
+      role: 'user',
+      content: `${contextBlock(resume, jobDescription)}\n\nWrite a tailored cover letter for this role.`,
+    },
+  ];
+}
+
+function buildColdDmMessages({ resume, jobDescription, kind }) {
+  const isReferral = kind === 'referral';
+  const format = isReferral
+    ? 'a concise referral request email (Subject line + 80–120 word body, friendly and respectful)'
+    : 'a short recruiter LinkedIn DM (under 75 words, direct, polite, zero fluff)';
+  return [
+    {
+      role: 'system',
+      content:
+        `You are an expert career coach. Write ${format} based only on the candidate's resume and target job description. ` +
+        'Never invent metrics, employers, or skills. Output only the ready-to-send message.',
+    },
+    {
+      role: 'user',
+      content: `${contextBlock(resume, jobDescription)}\n\nWrite the ${isReferral ? 'referral request email' : 'recruiter LinkedIn DM'}.`,
+    },
+  ];
+}
+
+function buildStarStoriesMessages({ resume }) {
+  return [
+    {
+      role: 'system',
+      content:
+        'You are a behavioral interview coach. Extract 6 reusable STAR stories from the candidate\'s resume, covering themes such as Conflict, Leadership, Failure, Ownership, Ambiguity, and Impact. ' +
+        'Use only facts from the resume. Format each story cleanly as:\n' +
+        '### Theme — Short Title\n- Situation: ...\n- Task: ...\n- Action: ...\n- Result: ...',
+    },
+    {
+      role: 'user',
+      content: `CANDIDATE RESUME:\n${trim(resume, 6000) || '(not provided)'}\n\nExtract 6 reusable STAR stories grounded in this resume.`,
+    },
+  ];
+}
+
+function buildBulletRewriteMessages({ resume, jobDescription, bullets }) {
+  return [
+    {
+      role: 'system',
+      content:
+        'You are a sharp resume editor. Rewrite each weak resume bullet using a strong action verb, clear scope, and measurable impact tailored to the target job description. ' +
+        'Do not invent fake numbers; use [X%] or [N] placeholders when a metric is missing. ' +
+        'For each bullet output:\nOriginal: ...\nRewritten: ...',
+    },
+    {
+      role: 'user',
+      content:
+        `${contextBlock(resume, jobDescription)}\n\n` +
+        `WEAK BULLETS TO REWRITE:\n${trim(bullets, 2000) || '(none provided)'}\n\n` +
+        'Rewrite these bullets for stronger ATS match and impact.',
+    },
+  ];
+}
+
+function buildSalaryCoachMessages({ resume, jobDescription, question, targetRole }) {
+  return [
+    {
+      role: 'system',
+      content:
+        'You are a practical HR and salary negotiation coach. Give a confident, polite, spoken answer in first person for the candidate, plus 2 short negotiation tips. ' +
+        'Keep the answer realistic for students and early-to-mid-career candidates (including Indian CTC/notice-period phrasing if relevant). ' +
+        'Use plain labeled sections:\nAnswer:\n...\n\nTips:\n- ...\n- ...',
+    },
+    {
+      role: 'user',
+      content:
+        `${contextBlock(resume, jobDescription)}\n\n` +
+        `TARGET ROLE: ${trim(targetRole, 120) || 'Not specified'}\n` +
+        `HR QUESTION: ${trim(question, 500) || 'What is your expected CTC?'}\n\n` +
+        'Write the answer and tips.',
+    },
+  ];
+}
+
 export function buildMessages(task, params, profile) {
   const resume = profile?.resume || '';
   const jobDescription = profile?.jd || '';
@@ -139,6 +229,21 @@ export function buildMessages(task, params, profile) {
       return buildMockFeedbackMessages({ role: params.role, question: params.question, answer: params.answer });
     case 'mock_followup':
       return buildMockFollowupMessages({ role: params.role, question: params.question, answer: params.answer });
+    case 'cover_letter':
+      return buildCoverLetterMessages({ resume, jobDescription });
+    case 'cold_dm':
+      return buildColdDmMessages({ resume, jobDescription, kind: params.kind });
+    case 'star_stories':
+      return buildStarStoriesMessages({ resume });
+    case 'bullet_rewrite':
+      return buildBulletRewriteMessages({ resume, jobDescription, bullets: params.bullets });
+    case 'salary_coach':
+      return buildSalaryCoachMessages({
+        resume,
+        jobDescription,
+        question: params.question,
+        targetRole: params.targetRole,
+      });
     default:
       throw new Error(`Unknown task: ${task}`);
   }

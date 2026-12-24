@@ -17,6 +17,7 @@ import { getFillers } from '../src/core/fillers.mjs';
 import { extractResumeTextFromBuffer, extractResumeText } from '../src/core/resume-import.mjs';
 import { buildVisionPrompt, streamVisionChat } from '../src/core/vision.mjs';
 import { parseFeedbackRubric, formatSessionsMarkdown, formatSessionsCsv } from '../src/core/mock-v2.mjs';
+import { normalizeCareerUrl, extractJobsFromHtml, extractJobsFromMarkdown, matchCareerPage } from '../src/core/career-match.mjs';
 
 let lastChatBody = null;
 let lastOpenAiBody = null;
@@ -647,6 +648,64 @@ await test('mock-v2 parses rubric and exports Markdown and RFC-4180 CSV', async 
   assert.match(csv, /"Explain caching, eviction policies\."/);
   assert.match(csv, /"Use LRU\nwith Redis\."/);
   assert.match(csv, /2026-01-16T11:00:00\.000Z,live,Live answer,,,,,Tell me about yourself\.,I build reliable backend services\.,/);
+});
+
+await test('career-match extracts HTML & Markdown roles and ranks against resume', async () => {
+  assert.equal(normalizeCareerUrl('example.com/careers'), 'https://example.com/careers');
+  assert.equal(normalizeCareerUrl('https://acme.io/jobs'), 'https://acme.io/jobs');
+  assert.throws(() => normalizeCareerUrl(''), /Enter a company/);
+
+  const html = `
+    <html><body>
+      <a href="/jobs/backend-node">Senior Backend Engineer - Node.js & SQL</a>
+      <a href="/jobs/account-exec">Enterprise Account Executive</a>
+      <a href="/about">About Us</a>
+    </body></html>`;
+  const htmlJobs = extractJobsFromHtml(html, 'https://acme.io/careers');
+  assert.ok(htmlJobs.length >= 2);
+  assert.ok(htmlJobs.some((j) => j.title.includes('Backend Engineer')));
+
+  const md = '- [Frontend React Engineer](https://acme.io/jobs/frontend)\n- [Security Analyst](https://acme.io/jobs/sec)';
+  const mdJobs = extractJobsFromMarkdown(md, 'https://acme.io/careers');
+  assert.equal(mdJobs.length, 2);
+  assert.equal(mdJobs[0].title, 'Frontend React Engineer');
+
+  const fakeFetch = async () => ({
+    ok: true,
+    status: 200,
+    text: async () => html,
+  });
+  const res = await matchCareerPage({
+    url: 'https://acme.io/careers',
+    resume: 'Software engineer skilled in Node.js, SQL, JavaScript, backend APIs and Docker.',
+    fetchImpl: fakeFetch,
+  });
+  assert.equal(res.ok, true);
+  assert.equal(res.source, 'direct');
+  assert.ok(res.matches.length >= 1);
+  assert.match(res.matches[0].title, /Backend Engineer/i);
+});
+
+await test('new career prompt builders include resume, JD, bullets and HR question', async () => {
+  const profile = { resume: 'RESUME_X', jd: 'JD_Y' };
+  const cl = buildMessages('cover_letter', {}, profile);
+  assert.match(cl[1].content, /RESUME_X/);
+  assert.match(cl[1].content, /JD_Y/);
+
+  const dm = buildMessages('cold_dm', { kind: 'linkedin' }, profile);
+  assert.match(dm[0].content, /LinkedIn DM/i);
+  const ref = buildMessages('cold_dm', { kind: 'referral' }, profile);
+  assert.match(ref[0].content, /referral request/i);
+
+  const star = buildMessages('star_stories', {}, profile);
+  assert.match(star[0].content, /STAR/i);
+  assert.match(star[1].content, /RESUME_X/);
+
+  const br = buildMessages('bullet_rewrite', { bullets: 'Worked on website.' }, profile);
+  assert.match(br[1].content, /Worked on website\./);
+
+  const sal = buildMessages('salary_coach', { question: 'What is your expected CTC?' }, profile);
+  assert.match(sal[1].content, /expected CTC/i);
 });
 
 server.closeAllConnections?.();

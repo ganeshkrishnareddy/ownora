@@ -22,7 +22,7 @@
     "dist:mac": "electron-builder --mac",
     "dist:linux": "electron-builder --linux",
     "pack": "electron-builder --dir",
-    "check": "node --check main.js && node --check preload.cjs && node --check renderer/app.js && node --check src/core/llm.mjs && node --check src/core/ats.mjs && node --check src/core/prompt.mjs && node --check src/core/store.mjs && node --check src/core/stt.mjs && node --check src/core/services.mjs && node --check src/core/setup.mjs && node --check src/core/fillers.mjs && node --check src/core/resume-import.mjs && node --check src/core/vision.mjs && node --check src/core/mock-v2.mjs && npm test"
+    "check": "node --check main.js && node --check preload.cjs && node --check renderer/app.js && node --check src/core/llm.mjs && node --check src/core/ats.mjs && node --check src/core/prompt.mjs && node --check src/core/store.mjs && node --check src/core/stt.mjs && node --check src/core/services.mjs && node --check src/core/setup.mjs && node --check src/core/fillers.mjs && node --check src/core/resume-import.mjs && node --check src/core/vision.mjs && node --check src/core/mock-v2.mjs && node --check src/core/career-match.mjs && npm test"
   },
   "devDependencies": {
     "electron": "^45.8.2",

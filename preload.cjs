@@ -55,6 +55,7 @@ contextBridge.exposeInMainWorld('ownora', {
   onError: (cb) => ipcRenderer.on('chat:error', (_e, d) => cb(d)),
   onHotkey: (cb) => ipcRenderer.on('hotkey:answer', () => cb()),
   analyzeAts: (payload) => invoke('ats:analyze', payload),
+  matchCareerPage: (payload) => invoke('career:match', payload),
   transcribe: (payload) => invoke('stt:transcribe', payload),
   listSessions: () => invoke('sessions:list'),
   saveSession: (session) => invoke('sessions:save', session),

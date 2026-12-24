@@ -1977,6 +1977,7 @@ setUi.btnSave.addEventListener('click', async () => {
     visionModel: setUi.visionModel?.value.trim() || 'qwen2.5vl:3b',
     sttUrl: setUi.sttUrl.value.trim(),
     sttModel: setUi.sttModel.value.trim(),
+    firecrawlKey: $('setFirecrawlKey')?.value.trim() || '',
     thinking: setUi.thinking.checked,
     contentProtection: setUi.contentProtection.checked,
     hideFromTaskbar: setUi.hideTaskbar.checked,
@@ -2014,6 +2015,197 @@ setUi.btnList.addEventListener('click', async () => {
   }
 });
 
+/* ---------- Career tools (Resume tab) ---------- */
+
+const careerUi = {
+  url: $('careerUrlInput'),
+  btnMatch: $('btnMatchJobs'),
+  matchStatus: $('careerMatchStatus'),
+  matchList: $('careerMatchList'),
+  btnCover: $('btnCoverLetter'),
+  btnDm: $('btnColdDm'),
+  btnReferral: $('btnReferralEmail'),
+  btnStar: $('btnStarStories'),
+  bullets: $('bulletInput'),
+  btnBullets: $('btnRewriteBullets'),
+  salaryQ: $('salaryQuestion'),
+  btnSalary: $('btnSalaryCoach'),
+  outputWrap: $('careerOutputWrap'),
+  outputLabel: $('careerOutputLabel'),
+  output: $('careerOutput'),
+  status: $('careerStatus'),
+  btnStop: $('btnCareerStop'),
+  btnCopy: $('btnCareerCopy'),
+};
+
+let careerStreamId = null;
+
+function setCareerButtonsDisabled(disabled) {
+  [careerUi.btnCover, careerUi.btnDm, careerUi.btnReferral, careerUi.btnStar, careerUi.btnBullets, careerUi.btnSalary].forEach((b) => {
+    if (b) b.disabled = disabled;
+  });
+  if (careerUi.btnStop) careerUi.btnStop.disabled = !disabled;
+}
+
+async function runCareerTask(task, label, params = {}) {
+  if (careerStreamId) return;
+  const resume = resumeUi.resume.value;
+  const jd = resumeUi.jd.value;
+  state.profile = await window.ownora.saveProfile({ resume, jd });
+  careerUi.outputWrap?.classList.remove('hidden');
+  if (careerUi.outputLabel) careerUi.outputLabel.textContent = label;
+  if (careerUi.output) careerUi.output.textContent = '';
+  if (careerUi.status) careerUi.status.textContent = 'Generating locally...';
+  setCareerButtonsDisabled(true);
+
+  const id = `career-${Date.now()}`;
+  careerStreamId = id;
+  let full = '';
+  const started = performance.now();
+
+  const onChunk = (d) => {
+    if (d.id !== id) return;
+    full += d.text || '';
+    if (careerUi.output) careerUi.output.textContent = full;
+  };
+  const onDone = (d) => {
+    if (d.id !== id) return;
+    careerStreamId = null;
+    setCareerButtonsDisabled(false);
+    const secs = ((performance.now() - started) / 1000).toFixed(1);
+    if (careerUi.status) careerUi.status.textContent = full.trim() ? `Done in ${secs}s.` : 'No text returned by the model.';
+  };
+  const onError = (d) => {
+    if (d.id !== id) return;
+    careerStreamId = null;
+    setCareerButtonsDisabled(false);
+    if (careerUi.status) careerUi.status.textContent = d.message || 'Generation failed.';
+  };
+
+  window.ownora.onChunk(onChunk);
+  window.ownora.onDone(onDone);
+  window.ownora.onError(onError);
+  try {
+    await window.ownora.startChat({ id, task, params });
+  } catch (err) {
+    careerStreamId = null;
+    setCareerButtonsDisabled(false);
+    if (careerUi.status) careerUi.status.textContent = err.message || String(err);
+  }
+}
+
+careerUi.btnStop?.addEventListener('click', () => {
+  if (!careerStreamId) return;
+  const id = careerStreamId;
+  careerStreamId = null;
+  setCareerButtonsDisabled(false);
+  if (careerUi.status) careerUi.status.textContent = 'Stopped.';
+  window.ownora.abortChat(id).catch(() => {});
+});
+
+careerUi.btnCopy?.addEventListener('click', async () => {
+  const txt = careerUi.output?.textContent || '';
+  if (!txt) return;
+  try {
+    await navigator.clipboard.writeText(txt);
+    if (careerUi.status) careerUi.status.textContent = 'Copied.';
+  } catch {
+    if (careerUi.status) careerUi.status.textContent = 'Could not copy.';
+  }
+});
+
+careerUi.btnMatch?.addEventListener('click', async () => {
+  const url = careerUi.url?.value.trim() || '';
+  const resume = resumeUi.resume.value || '';
+  if (!url) {
+    if (careerUi.matchStatus) careerUi.matchStatus.textContent = 'Paste a company careers URL first.';
+    return;
+  }
+  state.profile = await window.ownora.saveProfile({ resume, jd: resumeUi.jd.value });
+  if (careerUi.matchStatus) careerUi.matchStatus.textContent = 'Fetching and matching roles...';
+  if (careerUi.matchList) {
+    careerUi.matchList.textContent = '';
+    careerUi.matchList.classList.add('hidden');
+  }
+  try {
+    const res = await window.ownora.matchCareerPage({ url, resume });
+    if (!res?.ok) {
+      if (careerUi.matchStatus) careerUi.matchStatus.textContent = res?.error || 'Could not match roles.';
+      return;
+    }
+    const matches = Array.isArray(res.matches) ? res.matches : [];
+    if (careerUi.matchStatus) {
+      careerUi.matchStatus.textContent = `Found ${matches.length} matching role${matches.length === 1 ? '' : 's'} via ${res.source}.`;
+    }
+    if (careerUi.matchList && matches.length) {
+      careerUi.matchList.classList.remove('hidden');
+      matches.forEach((job) => {
+        const row = document.createElement('div');
+        row.className = 'card';
+        row.style.margin = '4px 0';
+        row.style.padding = '8px 10px';
+        const top = document.createElement('div');
+        top.className = 'row between wrap';
+        const title = document.createElement('b');
+        title.textContent = job.title;
+        const badge = document.createElement('span');
+        badge.className = 'hint';
+        badge.textContent = `${job.score}/100 match`;
+        top.append(title, badge);
+        row.appendChild(top);
+        if (job.matchedSkills?.length) {
+          const skills = document.createElement('div');
+          skills.className = 'hint';
+          skills.textContent = `Matched: ${job.matchedSkills.slice(0, 6).join(', ')}`;
+          row.appendChild(skills);
+        }
+        const actions = document.createElement('div');
+        actions.className = 'row wrap';
+        const btnUse = document.createElement('button');
+        btnUse.className = 'ghost small';
+        btnUse.type = 'button';
+        btnUse.textContent = 'Use as target JD';
+        btnUse.addEventListener('click', () => {
+          resumeUi.jd.value = `${job.title}\n${job.url}\n${job.snippet || ''}`.trim();
+          queueProfileSave();
+          if (careerUi.matchStatus) careerUi.matchStatus.textContent = `Loaded "${job.title}" into Target JD.`;
+        });
+        actions.appendChild(btnUse);
+        if (job.url) {
+          const btnOpen = document.createElement('button');
+          btnOpen.className = 'ghost small';
+          btnOpen.type = 'button';
+          btnOpen.textContent = 'Open role';
+          btnOpen.addEventListener('click', () => window.ownora.openExternal?.(job.url).catch(() => {}));
+          actions.appendChild(btnOpen);
+        }
+        row.appendChild(actions);
+        careerUi.matchList.appendChild(row);
+      });
+    }
+  } catch (err) {
+    if (careerUi.matchStatus) careerUi.matchStatus.textContent = err.message || String(err);
+  }
+});
+
+careerUi.btnCover?.addEventListener('click', () => runCareerTask('cover_letter', 'Tailored cover letter'));
+careerUi.btnDm?.addEventListener('click', () => runCareerTask('cold_dm', 'Recruiter LinkedIn DM', { kind: 'linkedin' }));
+careerUi.btnReferral?.addEventListener('click', () => runCareerTask('cold_dm', 'Referral request email', { kind: 'referral' }));
+careerUi.btnStar?.addEventListener('click', () => runCareerTask('star_stories', 'STAR story bank (6 stories)'));
+careerUi.btnBullets?.addEventListener('click', () => {
+  const bullets = careerUi.bullets?.value.trim() || '';
+  if (!bullets) {
+    careerUi.outputWrap?.classList.remove('hidden');
+    if (careerUi.status) careerUi.status.textContent = 'Paste at least one resume bullet first.';
+    return;
+  }
+  runCareerTask('bullet_rewrite', 'Rewritten resume bullets', { bullets });
+});
+careerUi.btnSalary?.addEventListener('click', () => {
+  const question = careerUi.salaryQ?.value || 'What is your expected CTC?';
+  runCareerTask('salary_coach', `HR & Salary Coach: ${question}`, { question });
+});
+
 /* ---------- Start ---------- */
 
 async function init() {
@@ -2028,6 +2220,7 @@ async function init() {
   if (setUi.visionModel) setUi.visionModel.value = state.settings.visionModel || '';
   setUi.sttUrl.value = state.settings.sttUrl || '';
   setUi.sttModel.value = state.settings.sttModel || 'whisper-1';
+  if ($('setFirecrawlKey')) $('setFirecrawlKey').value = state.settings.firecrawlKey || '';
   setUi.thinking.checked = state.settings.thinking === true;
 
   const hk = { ...DEFAULT_HOTKEYS, ...(state.settings.hotkeys || {}) };
@@ -2066,7 +2259,7 @@ async function init() {
   // 5-step interactive Guided Tour (shown once on first launch, replayable from Settings).
   const TOUR_STEPS = [
     { tab: 'coach', title: '1. Coach & instant openers', body: 'Type, record your mic, or listen to call audio. Quick opening lines appear in under 200 ms while your local model streams a resume-backed answer. Use Capture code for coding screenshots.' },
-    { tab: 'resume', title: '2. Resume import & ATS check', body: 'Import PDF, DOCX, TXT, or MD resumes directly on your disk. Paste a job description to get an instant 0–100 ATS score and missing keywords with no model required.' },
+    { tab: 'resume', title: '2. Resume, ATS & Career tools', body: 'Import PDF/DOCX/TXT/MD resumes and run an instant 0–100 ATS check. Below it, use the Career-page job matcher, Cover letter / LinkedIn DM / Referral generator, STAR story bank, Bullet rewriter, and Salary & HR coach.' },
     { tab: 'mock', title: '3. Mock interview v2', body: 'Practise behavioural, technical, coding, case, or HR rounds with a live timer, spoken questions, Structure / Clarity / Impact rubric bars, and follow-up probing questions.' },
     { tab: 'history', title: '4. Local history & export', body: 'Every saved live answer and scored mock session stays on this computer. Export one session or your full history as Markdown or CSV anytime.' },
     { tab: 'settings', title: '5. One-click setup & privacy', body: 'Click Detect my hardware to install Ollama, pull the best model for your RAM, and install Whisper voice input. Customize hotkeys, Mini-HUD, click-through, and Share-hide here.' },
