@@ -75,7 +75,7 @@ Most AI interview assistants charge **$25–$80/month** or credit packs and uplo
 ## Quick Start
 
 ### Option 1 — Windows Installer
-Download `Ownora-Setup-0.1.0.exe` from [ownora.online](https://ownora.online/#install) and run it. *(Currently unsigned, so Windows SmartScreen may show a warning on first launch.)*
+Download `Ownora.Setup.0.2.0.exe` from [ownora.online](https://ownora.online/#install) or [GitHub Releases v0.2.0](https://github.com/ganeshkrishnareddy/ownora/releases/tag/v0.2.0). and run it. *(Currently unsigned, so Windows SmartScreen may show a warning on first launch.)*
 
 ### Option 2 — Run from Source (Windows, macOS, Linux)
 
@@ -97,7 +97,8 @@ Open **Settings → Model setup wizard → Detect my hardware**, or install manu
 ### Ollama (recommended)
 
 ```bash
-ollama pull qwen3.5:4b    # Default · 10–19 GB RAM (good balance)
+ollama pull qwen2.5:1.5b  # Default · ultra-fast CPU (recommended for live answers)
+ollama pull qwen3.5:4b    # 10–19 GB RAM (balanced quality, stronger mock feedback)
 ollama pull gemma4:e2b    # Light · <10 GB RAM / CPU-only
 ollama pull qwen3.5:9b    # Quality · 20+ GB RAM or 8 GB+ NVIDIA GPU
 ollama pull qwen2.5vl:3b  # Optional · Coding screenshot vision

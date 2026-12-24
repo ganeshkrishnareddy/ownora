@@ -1,12 +1,12 @@
 # Building Ownora installers
 
-Ownora is an Electron app. Version 0.1.0. There is no code signing set up yet.
+Ownora is an Electron app. Version 0.2.0. There is no code signing set up yet.
 
 ## What this PC can build
 
 This PC runs Windows 11 with Node.js 22.
 
-- Windows installer (NSIS, x64): done. Run `npm run dist:win`. Output: `dist/Ownora Setup 0.1.0.exe` (about 116 MB). The unpacked app is in `dist/win-unpacked/`.
+- Windows installer (NSIS, x64): done. Run `npm run dist:win`. Output: `dist/Ownora Setup 0.2.0.exe` (about 116 MB). The unpacked app is in `dist/win-unpacked/`.
 - Unpacked app for quick testing: `npm run pack`, then run `dist/win-unpacked/Ownora.exe`.
 
 ## What needs a Mac
