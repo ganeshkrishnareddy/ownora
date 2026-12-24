@@ -1183,6 +1183,7 @@ const mockUi = {
   timer: $('mockTimer'),
   question: $('mockQuestion'),
   btnReplay: $('btnReplay'),
+  btnMic: $('btnMockMic'),
   answer: $('mockAnswer'),
   btnSend: $('btnSendAnswer'),
   btnFollowUp: $('btnFollowUp'),
@@ -2012,6 +2013,75 @@ setUi.btnList.addEventListener('click', async () => {
       : 'No models found. Download a model first.';
   } catch (err) {
     setUi.status.textContent = err.message || String(err);
+  }
+});
+
+let mockRecorder = null;
+let mockRecStream = null;
+let mockRecChunks = [];
+
+function syncMockMicDisabled() {
+  if (!mockUi.btnMic) return;
+  if (!mockRecorder) mockUi.btnMic.disabled = mockUi.answer.disabled;
+}
+
+const mockAnswerObserver = new MutationObserver(syncMockMicDisabled);
+if (mockUi.answer) {
+  mockAnswerObserver.observe(mockUi.answer, { attributes: true, attributeFilter: ['disabled'] });
+}
+
+mockUi.btnMic?.addEventListener('click', async () => {
+  if (mockRecorder) {
+    mockRecorder.stop();
+    return;
+  }
+  if (!state.settings.sttUrl) {
+    mockUi.status.textContent = 'Set a local speech-to-text URL in Settings first (e.g. http://127.0.0.1:8000/v1).';
+    return;
+  }
+  try {
+    mockRecStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    mockRecChunks = [];
+    mockRecorder = new MediaRecorder(mockRecStream);
+    mockRecorder.ondataavailable = (ev) => {
+      if (ev.data && ev.data.size > 0) mockRecChunks.push(ev.data);
+    };
+    mockRecorder.onstop = async () => {
+      const mime = mockRecorder?.mimeType || 'audio/webm';
+      const blob = new Blob(mockRecChunks, { type: mime });
+      mockRecStream?.getTracks().forEach((t) => t.stop());
+      mockRecStream = null;
+      mockRecorder = null;
+      mockUi.btnMic.textContent = 'Speak answer';
+      syncMockMicDisabled();
+      if (!blob.size) return;
+      mockUi.status.textContent = 'Transcribing answer...';
+      try {
+        const arr = new Uint8Array(await blob.arrayBuffer());
+        let bin = '';
+        for (let i = 0; i < arr.length; i++) bin += String.fromCharCode(arr[i]);
+        const base64 = btoa(bin);
+        const res = await window.ownora.transcribe({ base64, mime });
+        const txt = String(res?.text || '').trim();
+        if (txt) {
+          mockUi.answer.value = mockUi.answer.value.trim() ? `${mockUi.answer.value.trim()} ${txt}` : txt;
+          mockUi.status.textContent = 'Transcribed — review or click Send answer.';
+        } else {
+          mockUi.status.textContent = 'No speech detected.';
+        }
+      } catch (err) {
+        mockUi.status.textContent = err.message || String(err);
+      }
+    };
+    mockRecorder.start();
+    mockUi.btnMic.textContent = 'Stop recording';
+    mockUi.status.textContent = 'Listening... click Stop recording when done.';
+  } catch (err) {
+    mockRecStream?.getTracks().forEach((t) => t.stop());
+    mockRecStream = null;
+    mockRecorder = null;
+    mockUi.btnMic.textContent = 'Speak answer';
+    mockUi.status.textContent = err.message || 'Microphone permission denied.';
   }
 });
 
