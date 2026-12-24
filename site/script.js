@@ -668,10 +668,11 @@ function updateSavings() {
   const maxCost = 80 * months;
   $$('#cmpRace .raceRow').forEach((row) => {
     const rate = Number(row.dataset.rate) || 0;
-    const total = Math.round(rate * months);
+    const isFixed = row.dataset.fixed === 'true';
+    const total = isFixed ? rate : Math.round(rate * months);
     const valEl = row.querySelector('.raceVal');
     const barEl = row.querySelector('.raceBar');
-    if (valEl) valEl.textContent = rate === 0 ? '$0' : `$${total.toLocaleString('en-US')}`;
+    if (valEl) valEl.textContent = rate === 0 ? '$0' : isFixed ? `$${total} one-time` : `$${total.toLocaleString('en-US')}`;
     if (barEl && rate > 0) barEl.style.width = `${Math.max(8, Math.round((total / maxCost) * 100))}%`;
   });
 }
