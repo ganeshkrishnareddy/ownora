@@ -660,8 +660,20 @@ function updateSavings() {
   if (!calcPlan || !calcMonths || !calcResult) return;
   const price = Number(calcPlan.value) || 49;
   const months = Number(calcMonths.value) || 6;
-  if (calcMonthsLabel) calcMonthsLabel.textContent = `${months} month${months === 1 ? '' : 's'}`;
+  const label = `${months} month${months === 1 ? '' : 's'}`;
+  if (calcMonthsLabel) calcMonthsLabel.textContent = label;
   calcResult.textContent = `$${(price * months).toLocaleString('en-US')}`;
+  const raceLabel = $('#raceMonthsLabel');
+  if (raceLabel) raceLabel.textContent = label;
+  const maxCost = 80 * months;
+  $$('#cmpRace .raceRow').forEach((row) => {
+    const rate = Number(row.dataset.rate) || 0;
+    const total = Math.round(rate * months);
+    const valEl = row.querySelector('.raceVal');
+    const barEl = row.querySelector('.raceBar');
+    if (valEl) valEl.textContent = rate === 0 ? '$0' : `$${total.toLocaleString('en-US')}`;
+    if (barEl && rate > 0) barEl.style.width = `${Math.max(8, Math.round((total / maxCost) * 100))}%`;
+  });
 }
 
 if (calcPlan && calcMonths) {

@@ -12,7 +12,7 @@
   <meta name="color-scheme" content="light">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="styles.css?v=2">
+  <link rel="stylesheet" href="styles.css?v=3">
 
   <meta property="og:type" content="website">
   <meta property="og:locale" content="en_IN">
@@ -617,77 +617,41 @@
         </div>
 
         <div class="compareLayout">
-          <div class="compareTableWrap">
-            <table class="compareTable">
-              <thead>
-                <tr>
-                  <th>Platform</th>
-                  <th>Pricing</th>
-                  <th>Runs locally?</th>
-                  <th>No sign-in?</th>
-                  <th>Instant fillers</th>
-                  <th>PDF/DOCX ATS</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr class="rowOwnora">
-                  <td><b>Ownora</b></td>
-                  <td><span class="cmpYes">✓ $0 forever</span></td>
-                  <td><span class="cmpYes">✓ 100% local</span></td>
-                  <td><span class="cmpYes">✓ No account</span></td>
-                  <td><span class="cmpYes">✓ &lt;200 ms</span></td>
-                  <td><span class="cmpYes">✓ Offline</span></td>
-                </tr>
-                <tr>
-                  <td>ParakeetAI</td>
-                  <td>Paid plans / credits</td>
-                  <td><span class="cmpNo">Cloud</span></td>
-                  <td><span class="cmpNo">Account req.</span></td>
-                  <td><span class="cmpNo">—</span></td>
-                  <td><span class="cmpNo">Cloud</span></td>
-                </tr>
-                <tr>
-                  <td>LazyJobSeeker</td>
-                  <td>Credits + plans</td>
-                  <td><span class="cmpNo">Cloud</span></td>
-                  <td><span class="cmpNo">Account req.</span></td>
-                  <td><span class="cmpNo">—</span></td>
-                  <td><span class="cmpNo">Cloud</span></td>
-                </tr>
-                <tr>
-                  <td>Interview Hammer</td>
-                  <td>~$29.99 / mo</td>
-                  <td><span class="cmpNo">Cloud</span></td>
-                  <td><span class="cmpNo">Account req.</span></td>
-                  <td><span class="cmpNo">—</span></td>
-                  <td><span class="cmpNo">Limited / Pro</span></td>
-                </tr>
-                <tr>
-                  <td>InterviewBee</td>
-                  <td>Packs from ~$49</td>
-                  <td><span class="cmpNo">Cloud</span></td>
-                  <td><span class="cmpNo">Account req.</span></td>
-                  <td><span class="cmpNo">—</span></td>
-                  <td><span class="cmpNo">Cloud</span></td>
-                </tr>
-                <tr>
-                  <td>Beyz AI</td>
-                  <td>From ~$24.99 / mo</td>
-                  <td><span class="cmpNo">Cloud</span></td>
-                  <td><span class="cmpNo">Account req.</span></td>
-                  <td><span class="cmpNo">—</span></td>
-                  <td><span class="cmpNo">Cloud</span></td>
-                </tr>
-                <tr>
-                  <td>Interview Sidekick</td>
-                  <td>~$80 / mo</td>
-                  <td><span class="cmpNo">Cloud</span></td>
-                  <td><span class="cmpNo">Account req.</span></td>
-                  <td><span class="cmpNo">—</span></td>
-                  <td><span class="cmpNo">Cloud</span></td>
-                </tr>
-              </tbody>
-            </table>
+          <div class="cmpRace" id="cmpRace" aria-label="Animated interview tool cost comparison">
+            <div class="cmpRaceHead">
+              <h3>Cost over <span id="raceMonthsLabel">6 months</span></h3>
+              <span class="cmpPeriod">Drag the slider →</span>
+            </div>
+
+            <div class="raceRow isOwnora" data-rate="0">
+              <div class="raceMeta"><b>Ownora (100% Local)</b><span class="raceVal">$0</span></div>
+              <div class="raceTrack"><div class="raceBar"></div></div>
+              <small class="raceSub">✓ No account · ✓ No cloud · ✓ &lt;200 ms fillers · ✓ Offline PDF/DOCX ATS · ✓ Win/macOS capture shield</small>
+            </div>
+
+            <div class="raceRow isTier1" data-rate="24.99">
+              <div class="raceMeta"><b>Beyz AI</b><span class="raceVal">$150</span></div>
+              <div class="raceTrack"><div class="raceBar" style="width: 31%"></div></div>
+              <small class="raceSub">Cloud · Account required · ~$24.99/mo</small>
+            </div>
+
+            <div class="raceRow isTier1" data-rate="29.99">
+              <div class="raceMeta"><b>Interview Hammer</b><span class="raceVal">$180</span></div>
+              <div class="raceTrack"><div class="raceBar" style="width: 37%"></div></div>
+              <small class="raceSub">Cloud · Account required · ~$29.99/mo</small>
+            </div>
+
+            <div class="raceRow isTier2" data-rate="49">
+              <div class="raceMeta"><b>LazyJobSeeker / ParakeetAI / InterviewBee</b><span class="raceVal">$294</span></div>
+              <div class="raceTrack"><div class="raceBar" style="width: 61%"></div></div>
+              <small class="raceSub">Cloud · Paid credits &amp; packs (est. ~$49/mo avg)</small>
+            </div>
+
+            <div class="raceRow isTier3" data-rate="80">
+              <div class="raceMeta"><b>Interview Sidekick</b><span class="raceVal">$480</span></div>
+              <div class="raceTrack"><div class="raceBar" style="width: 100%"></div></div>
+              <small class="raceSub">Cloud · Account required · ~$80/mo</small>
+            </div>
           </div>
 
           <aside class="savingsCard" aria-label="Annual savings calculator">
@@ -1224,7 +1188,7 @@ You will design REST services, improve database performance and lead code review
     </div>
   </div>
 
-  <script type="module" src="script.js?v=2"></script>
+  <script type="module" src="script.js?v=3"></script>
   <script type="module" src="chatbot.js"></script>
 </body>
 </html>
