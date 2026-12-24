@@ -2,7 +2,11 @@
   "name": "ownora",
   "productName": "Ownora",
   "version": "0.1.0",
-  "author": "Ownora",
+  "author": {
+    "name": "Ownora",
+    "email": "hello@ownora.online"
+  },
+  "homepage": "https://ownora.online",
   "license": "MIT",
   "description": "Private, local-first interview coach. Runs on your own computer. Free, no account, no ads.",
   "type": "module",

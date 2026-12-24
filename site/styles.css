@@ -1608,12 +1608,13 @@ code { font-family: var(--mono); font-size: .88em; background: var(--paper-2); b
 .osCompat li { display: flex; justify-content: space-between; gap: 10px; }
 .osCompat b { color: var(--green); text-align: right; font-weight: 600; }
 
-.compareLayout { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.85fr); gap: 24px; align-items: start; }
-.compareTableWrap { padding: 8px 14px; overflow-x: auto; }
-.compareTable { width: 100%; border-collapse: collapse; font-size: 14px; }
-.compareTable th, .compareTable td { padding: 13px 12px; border-bottom: 1px solid var(--line); text-align: left; }
+.compareLayout { display: grid; grid-template-columns: minmax(0, 1.72fr) minmax(260px, 0.72fr); gap: 22px; align-items: start; }
+.compareTableWrap { padding: 6px 12px; overflow-x: auto; }
+.compareTable { width: 100%; border-collapse: collapse; font-size: 13px; }
+.compareTable th, .compareTable td { padding: 12px 9px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; }
+.compareTable td:first-child { white-space: nowrap; font-weight: 500; }
 .compareTable tr:last-child td { border-bottom: 0; }
-.compareTable thead th { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+.compareTable thead th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); white-space: nowrap; }
 .compareTable .colOwnora { background: rgba(15, 90, 67, 0.06); color: var(--green-deep); }
 .savingsCard { display: flex; flex-direction: column; gap: 10px; }
 .savingsCard label { font-size: 13px; color: var(--muted); }
@@ -1702,31 +1703,33 @@ code { font-family: var(--mono); font-size: .88em; background: var(--paper-2); b
 .platformLegal { margin-top: 12px; color: var(--muted-2); }
 
 .compareTable tr.rowOwnora td {
-  background: linear-gradient(90deg, rgba(15, 90, 67, 0.13), rgba(155, 232, 196, 0.16));
+  background: #eaf6ef;
   color: var(--green-deep);
-  border-top: 2px solid var(--green);
-  border-bottom: 2px solid var(--green);
-  position: relative;
+  border-top: 1.5px solid #1d6b52;
+  border-bottom: 1.5px solid #1d6b52;
+  font-weight: 600;
 }
 .compareTable tr.rowOwnora td:first-child { border-left: 3px solid var(--green); }
 .compareTable tbody tr {
-  transition: background .18s ease, transform .18s ease;
+  transition: background .16s ease;
 }
 .compareTable tbody tr:not(.rowOwnora):hover td {
-  background: rgba(15, 90, 67, 0.04);
+  background: rgba(15, 90, 67, 0.035);
 }
 .cmpYes {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 3px 9px;
+  gap: 4px;
+  padding: 4px 9px;
   border-radius: 999px;
-  background: rgba(15, 90, 67, 0.14);
-  color: var(--green-deep);
-  font-size: 12.5px;
+  background: var(--green);
+  color: #fffdf8;
+  font-size: 11.5px;
   font-weight: 700;
+  white-space: nowrap;
+  line-height: 1;
 }
-.cmpNo { color: var(--muted-2); font-size: 12.5px; }
+.cmpNo { color: var(--muted-2); font-size: 12.5px; white-space: nowrap; }
 
 /* ---------- Animated 6-chapter Feature Story ---------- */
 
