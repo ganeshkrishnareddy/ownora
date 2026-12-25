@@ -16,6 +16,9 @@ Built in India for global candidates. Your resume stays on your PC — powered b
 
 [Website](https://ownora.online) · [Download Windows (.exe)](https://github.com/ganeshkrishnareddy/ownora/releases/download/v0.2.2/Ownora.Setup.0.2.2.exe) · [Watch Demo Video](https://ownora.online/assets/ownora-demo.mp4) · [Report a Bug](https://github.com/ganeshkrishnareddy/ownora/issues) · [⭐ Star this Repo](https://github.com/ganeshkrishnareddy/ownora)
 
+
+<a href="https://www.producthunt.com/products/ownora?embed=true&amp;utm_source=badge-featured&amp;utm_medium=badge&amp;utm_campaign=badge-ownora" target="_blank" rel="noopener noreferrer"><img alt="Ownora - Free AI mock interviews that run on your own computer | Product Hunt" width="250" height="54" src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1382333&amp;theme=light&amp;t=1798205112545"></a>
+
 <br />
 
 <img src="site/assets/screenshots/coach.png" alt="Ownora Coach tab with green logo, Share-hide ON, Mini-HUD toggle, instant filler openers, and resume-backed answer" width="380" />
