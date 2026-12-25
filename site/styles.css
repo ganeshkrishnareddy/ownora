@@ -2249,3 +2249,21 @@ code { font-family: var(--mono); font-size: .88em; background: var(--paper-2); b
   .faqStory, .contactGrid { grid-template-columns: 1fr; }
   .faqStage { position: static; }
 }
+
+.showcaseGrid {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 36px;
+  align-items: center;
+  padding: 32px;
+  border-radius: 24px;
+  background: linear-gradient(135deg, #0f5a43 0%, #136a4f 55%, #0a3e2f 100%);
+  box-shadow: 0 22px 54px rgba(15, 90, 67, 0.18);
+}
+@media (max-width: 860px) {
+  .showcaseGrid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 24px 20px;
+  }
+}
