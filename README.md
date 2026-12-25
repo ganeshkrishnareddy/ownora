@@ -14,7 +14,7 @@ Built in India for global candidates. Your resume stays on your PC — powered b
 [![Website](https://img.shields.io/badge/website-ownora.online-0f5a43?style=flat-square)](https://ownora.online)
 [![Support](https://img.shields.io/badge/Buy%20me%20a%20coffee-Support-ffdd00?style=flat-square&logo=buymeacoffee&logoColor=17201a)](https://buymeacoffee.com/pganeshkrik)
 
-[Website](https://ownora.online) · [Download Windows (.exe)](https://github.com/ganeshkrishnareddy/ownora/releases/download/v0.2.2/Ownora.Setup.0.2.2.exe) · [Report a Bug](https://github.com/ganeshkrishnareddy/ownora/issues) · [⭐ Star this Repo](https://github.com/ganeshkrishnareddy/ownora)
+[Website](https://ownora.online) · [Download Windows (.exe)](https://github.com/ganeshkrishnareddy/ownora/releases/download/v0.2.2/Ownora.Setup.0.2.2.exe) · [Watch Demo Video](https://ownora.online/assets/ownora-demo.mp4) · [Report a Bug](https://github.com/ganeshkrishnareddy/ownora/issues) · [⭐ Star this Repo](https://github.com/ganeshkrishnareddy/ownora)
 
 <br />
 
