@@ -2267,3 +2267,9 @@ code { font-family: var(--mono); font-size: .88em; background: var(--paper-2); b
     padding: 24px 20px;
   }
 }
+
+@media (max-width: 860px) {
+  .hero {
+    padding-top: 96px !important;
+  }
+}
